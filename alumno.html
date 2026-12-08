@@ -1137,8 +1137,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261123002501 por un timestamp en cada deploy
-const _APP_VERSION = '20261123002501';
+// deploy.bat reemplaza 20261208203125 por un timestamp en cada deploy
+const _APP_VERSION = '20261208203125';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -9659,7 +9659,12 @@ function _cardioCardHTML(b){
   add(en?'Place':'Lugar', cd.lugar);
   add(en?'Incline (%)':'Inclinación (%)', cd.inclinacion);
   add(en?'Resistance':'Resistencia', cd.resistencia);
-  add('RPE', cd.rpe);
+  const _rpeN=parseInt(String(cd.rpe||'').replace(/[^0-9].*$/,''),10)||0;
+  const _RPEL={1:'Muy fácil',2:'Muy fácil',3:'Fácil',4:'Moderado',5:'Moderado',6:'Algo duro',7:'Duro',8:'Muy duro',9:'Durísimo',10:'Máximo'};
+  const _RPELen={1:'Very easy',2:'Very easy',3:'Easy',4:'Moderate',5:'Moderate',6:'Somewhat hard',7:'Hard',8:'Very hard',9:'Really hard',10:'Max'};
+  const _RPED={1:'Calentamiento / recuperación',2:'Muy cómodo, respirás por la nariz',3:'Podés hablar sin esfuerzo',4:'Esfuerzo moderado, podés hablar con alguna pausa',5:'Cómodo-exigente, frases cortas',6:'Ya cuesta hablar',7:'Respiración agitada, pocas palabras',8:'Muy exigente, casi sin hablar',9:'Al límite, pocas más',10:'Esfuerzo total'};
+  const _rpePct=_rpeN?((_rpeN-1)/9*100):0;
+  const rpeHTML=_rpeN?('<div style="margin-top:12px;"><div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px;">RPE · '+(en?'EFFORT':'ESFUERZO')+'</div><div style="height:16px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#eab308 50%,#ef4444);position:relative;overflow:hidden;"><div style="position:absolute;top:0;bottom:0;right:0;left:'+_rpePct+'%;background:rgba(255,255,255,.72);"></div></div><div style="display:flex;align-items:center;gap:9px;margin-top:7px;"><b style="font-size:18px;font-weight:900;color:var(--text);">'+_rpeN+'/10</b><span style="font-size:12px;color:var(--text);font-weight:700;">'+(en?_RPELen[_rpeN]:_RPEL[_rpeN])+'</span></div>'+((!en&&_RPED[_rpeN])?'<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">'+_RPED[_rpeN]+'</div>':'')+'</div>'):'';
   const para=(!en && _CARDIO_PARA[act]) ? _CARDIO_PARA[act] : '';
   const paraHTML=para?'<div style="margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--text);background:rgba(58,110,165,.10);border-left:3px solid #3A6EA5;border-radius:0 8px 8px 0;padding:8px 11px;"><b style="color:#5b93cf;">¿Para qué sirve?</b> '+para+'</div>':'';
   const obs=String(cd.observaciones||'').trim();
@@ -9672,6 +9677,7 @@ function _cardioCardHTML(b){
     +'</div>'
     +paraHTML
     +(rows.length?'<div style="margin-top:6px;">'+rows.join('')+'</div>':'')
+    +rpeHTML
     +obsHTML
   +'</div>';
 }
