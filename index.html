@@ -24012,7 +24012,7 @@ function _cardioParaSync(bloqueId){
   if(txt){ box.style.display='block'; box.innerHTML='<b style="color:#3A6EA5;">¿Para qué sirve?</b> '+txt; }
   else { box.style.display='none'; box.innerHTML=''; }
 }
-const _CARDIO_DURS=[5,10,15,20,25,30,35,40,45,50,55,60,70,80,90,105,120];
+const _CARDIO_DURS=['30 seg','45 seg','1 min','5 min','10 min','15 min','20 min','25 min','30 min','35 min','40 min'];
 const _CARDIO_VEL={ 'Caminata en cinta':['3,5','4,8','6,0','6,8','7,5'], 'Correr en cinta':['6,5','8,5','10,0','12,0','14,0'], 'Correr en calle':['6,5','8,5','10,0','12,0','14,0'], 'Bicicleta estática':['14','18','23','28','33'], 'Elíptica':['','','','',''] };
 const _CARDIO_LUGAR={ 'Caminata en cinta':'Indoor (cinta)','Correr en cinta':'Indoor (cinta)','Bicicleta estática':'Indoor','Elíptica':'Indoor','Remo ergómetro':'Indoor','HIIT':'Indoor','Correr en calle':'Exterior / Calle' };
 const _CARDIO_ZONAS=[['1','Zona 1 · Muy suave (50–60%)'],['2','Zona 2 · Suave / baja (60–70%)'],['3','Zona 3 · Moderada (70–80%)'],['4','Zona 4 · Intensa (80–90%)'],['5','Zona 5 · Máxima (90–100%)']];
@@ -24033,7 +24033,7 @@ function renderCardioPanel(bloqueId, data) {
   const rpeNum = parseInt(String(data.rpe||'').replace(/[^0-9].*$/,''),10) || 0;
   // Duración (menú cada 5 min)
   let durOpts='', durFound=false;
-  _CARDIO_DURS.forEach(m=>{ const lab=m+' min'; const s=(data.duracion===lab); if(s)durFound=true; durOpts+='<option'+(s?' selected':'')+'>'+lab+'</option>'; });
+  _CARDIO_DURS.forEach(lab=>{ const s=(data.duracion===lab); if(s)durFound=true; durOpts+='<option'+(s?' selected':'')+'>'+lab+'</option>'; });
   if(data.duracion && !durFound) durOpts='<option selected>'+esc(data.duracion)+'</option>'+durOpts;
   // Zona options
   const zonaOpts=(custom?'<option selected>'+esc(custom)+'</option>':'')+_CARDIO_ZONAS.map(z=>'<option data-z="'+z[0]+'" value="'+z[1]+'"'+((zsel===z[0]&&!custom)?' selected':'')+'>'+z[1]+'</option>').join('');
@@ -24092,7 +24092,7 @@ function _cardioRpeSet(bloqueId, v){
   if(panel) panel.querySelectorAll('.cardio-rpe-chip').forEach(c=>{ const on=parseInt(c.getAttribute('data-v'),10)===v; c.style.background=on?col:'#fff'; c.style.color=on?'#fff':'#4a5562'; c.style.borderColor=on?'transparent':'#dfe4ea'; });
 }
 // ── Variante por-ejercicio (ids -ec-*) con el mismo diseño nuevo ──
-function _ecDurOpts(){ let o=''; _CARDIO_DURS.forEach(m=>{ o+='<option'+(m===20?' selected':'')+'>'+m+' min</option>'; }); return o; }
+function _ecDurOpts(){ let o=''; _CARDIO_DURS.forEach(lab=>{ o+='<option'+(lab==='20 min'?' selected':'')+'>'+lab+'</option>'; }); return o; }
 function _ecZonaOpts(){ return _CARDIO_ZONAS.map(z=>'<option data-z="'+z[0]+'" value="'+z[1]+'"'+(z[0]==='2'?' selected':'')+'>'+z[1]+'</option>').join(''); }
 function _ecInclChips(ejId){ let o=''; for(let i=0;i<=10;i++) o+='<div class="ec-incl-chip" onclick="_ecInclSet(\''+ejId+'\','+i+',this)" style="border:1px solid #dfe4ea;border-radius:8px;padding:8px 0;width:42px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;color:#4a5562;background:#fff;">'+i+'</div>'; return o; }
 function _ecRpeChips(ejId){ let o=''; for(let v=1;v<=10;v++) o+='<div class="ec-rpe-chip" data-v="'+v+'" onclick="_ecRpeSet(\''+ejId+'\','+v+')" style="width:38px;height:38px;border-radius:9px;border:1px solid #dfe4ea;background:#fff;color:#4a5562;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;cursor:pointer;">'+v+'</div>'; return o; }
