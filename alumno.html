@@ -1141,8 +1141,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261209132454 por un timestamp en cada deploy
-const _APP_VERSION = '20261209132454';
+// deploy.bat reemplaza 20261209133547 por un timestamp en cada deploy
+const _APP_VERSION = '20261209133547';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -1759,7 +1759,10 @@ function _cicloSetYear(y){ _cicloYear=y; _renderCicloAnio(); }
 function _cicloAbrirMes(planIdx){ if(typeof _irASemana==='function') _irASemana(planIdx,0); }
 function _renderCicloAnio(){
   const cont=document.getElementById('agenda-ctn'); if(!cont) return;
-  const en=(typeof _LANG!=='undefined'&&_LANG==='en'); const MES=en?_CIC_MES_EN:_CIC_MES;
+  const en=(typeof _LANG!=='undefined'&&_LANG==='en');
+  cont.innerHTML='<div style="text-align:center;padding:64px 24px;color:var(--muted);"><div style="font-size:42px;margin-bottom:14px;">🗓️</div><div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px;">'+(en?'Coming soon':'Próximamente')+'</div><div style="font-size:13px;line-height:1.5;max-width:260px;margin:0 auto;">'+(en?'Soon you will see your full training cycle here.':'En breve vas a ver acá todo tu ciclo de entrenamiento.')+'</div></div>';
+  return;
+  const MES=en?_CIC_MES_EN:_CIC_MES;
   const map=_cicloScan();
   const years=Object.keys(map).map(Number).sort((a,b)=>a-b);
   const css='<style>'
