@@ -15786,6 +15786,7 @@ function addEjercicioEnDia(bloqueId, diaIdx, datosPrevios) {
       const _c = datosPrevios.cardio || {};
       const _setEc = (s,v)=>{ const e=document.getElementById(ejId+'-ec-'+s); if(e!=null && v!=null && v!=='') e.value=v; };
       _setEc('actividad',_c.actividad); _setEc('duracion',_c.duracion); _setEc('zona',_c.zona); _setEc('velocidad',_c.velocidad); _setEc('inclinacion',_c.inclinacion); _setEc('pausa',_c.pausa); _setEc('rpe',_c.rpe); _setEc('series',_c.series); _setEc('obs',_c.observaciones);
+      try{ if(typeof _ecInclSync==='function') _ecInclSync(ejId); if(typeof _ecRpeSync==='function') _ecRpeSync(ejId); }catch(e){}
     }
     // Restaurar aclaración de ejecución
     const notaInp = document.querySelector(`#${ejId} .ej-nota-input`);
@@ -24011,6 +24012,7 @@ function _cardioParaSync(bloqueId){
   if(txt){ box.style.display='block'; box.innerHTML='<b style="color:#3A6EA5;">¿Para qué sirve?</b> '+txt; }
   else { box.style.display='none'; box.innerHTML=''; }
 }
+const _CARDIO_DURS=[5,10,15,20,25,30,35,40,45,50,55,60,70,80,90,105,120];
 const _CARDIO_VEL={ 'Caminata en cinta':['3,5','4,8','6,0','6,8','7,5'], 'Correr en cinta':['6,5','8,5','10,0','12,0','14,0'], 'Correr en calle':['6,5','8,5','10,0','12,0','14,0'], 'Bicicleta estática':['14','18','23','28','33'], 'Elíptica':['','','','',''] };
 const _CARDIO_LUGAR={ 'Caminata en cinta':'Indoor (cinta)','Correr en cinta':'Indoor (cinta)','Bicicleta estática':'Indoor','Elíptica':'Indoor','Remo ergómetro':'Indoor','HIIT':'Indoor','Correr en calle':'Exterior / Calle' };
 const _CARDIO_ZONAS=[['1','Zona 1 · Muy suave (50–60%)'],['2','Zona 2 · Suave / baja (60–70%)'],['3','Zona 3 · Moderada (70–80%)'],['4','Zona 4 · Intensa (80–90%)'],['5','Zona 5 · Máxima (90–100%)']];
@@ -24031,7 +24033,7 @@ function renderCardioPanel(bloqueId, data) {
   const rpeNum = parseInt(String(data.rpe||'').replace(/[^0-9].*$/,''),10) || 0;
   // Duración (menú cada 5 min)
   let durOpts='', durFound=false;
-  for(let m=5;m<=60;m+=5){ const lab=m+' min'; const s=(data.duracion===lab); if(s)durFound=true; durOpts+='<option'+(s?' selected':'')+'>'+lab+'</option>'; }
+  _CARDIO_DURS.forEach(m=>{ const lab=m+' min'; const s=(data.duracion===lab); if(s)durFound=true; durOpts+='<option'+(s?' selected':'')+'>'+lab+'</option>'; });
   if(data.duracion && !durFound) durOpts='<option selected>'+esc(data.duracion)+'</option>'+durOpts;
   // Zona options
   const zonaOpts=(custom?'<option selected>'+esc(custom)+'</option>':'')+_CARDIO_ZONAS.map(z=>'<option data-z="'+z[0]+'" value="'+z[1]+'"'+((zsel===z[0]&&!custom)?' selected':'')+'>'+z[1]+'</option>').join('');
@@ -24089,6 +24091,16 @@ function _cardioRpeSet(bloqueId, v){
   const panel=gid(bloqueId+'-cardio-panel');
   if(panel) panel.querySelectorAll('.cardio-rpe-chip').forEach(c=>{ const on=parseInt(c.getAttribute('data-v'),10)===v; c.style.background=on?col:'#fff'; c.style.color=on?'#fff':'#4a5562'; c.style.borderColor=on?'transparent':'#dfe4ea'; });
 }
+// ── Variante por-ejercicio (ids -ec-*) con el mismo diseño nuevo ──
+function _ecDurOpts(){ let o=''; _CARDIO_DURS.forEach(m=>{ o+='<option'+(m===20?' selected':'')+'>'+m+' min</option>'; }); return o; }
+function _ecZonaOpts(){ return _CARDIO_ZONAS.map(z=>'<option data-z="'+z[0]+'" value="'+z[1]+'"'+(z[0]==='2'?' selected':'')+'>'+z[1]+'</option>').join(''); }
+function _ecInclChips(ejId){ let o=''; for(let i=0;i<=10;i++) o+='<div class="ec-incl-chip" onclick="_ecInclSet(\''+ejId+'\','+i+',this)" style="border:1px solid #dfe4ea;border-radius:8px;padding:8px 0;width:42px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;color:#4a5562;background:#fff;">'+i+'</div>'; return o; }
+function _ecRpeChips(ejId){ let o=''; for(let v=1;v<=10;v++) o+='<div class="ec-rpe-chip" data-v="'+v+'" onclick="_ecRpeSet(\''+ejId+'\','+v+')" style="width:38px;height:38px;border-radius:9px;border:1px solid #dfe4ea;background:#fff;color:#4a5562;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;cursor:pointer;">'+v+'</div>'; return o; }
+function _ecAuto(ejId){ const gid=id=>document.getElementById(id); const actEl=gid(ejId+'-ec-actividad'), zEl=gid(ejId+'-ec-zona'); const act=actEl?actEl.value:''; const opt=(zEl&&zEl.selectedOptions)?zEl.selectedOptions[0]:null; const z=opt?parseInt(opt.getAttribute('data-z'),10):0; const velEl=gid(ejId+'-ec-velocidad'); if(velEl){ const tbl=_CARDIO_VEL[act]; if(tbl&&z){ velEl.value=tbl[z-1]||''; } else if(['Descanso activo','Descanso pasivo','Remo ergómetro'].indexOf(act)>=0){ velEl.value=''; } } }
+function _ecInclSet(ejId,i,el){ const inp=document.getElementById(ejId+'-ec-inclinacion'); if(inp) inp.value=i+'%'; const body=document.getElementById(ejId+'-cardio-body'); if(body) body.querySelectorAll('.ec-incl-chip').forEach(c=>{c.style.background='#fff';c.style.color='#4a5562';c.style.borderColor='#dfe4ea';}); el.style.background='#2f6fb0';el.style.color='#fff';el.style.borderColor='transparent'; }
+function _ecInclSync(ejId){ const inp=document.getElementById(ejId+'-ec-inclinacion'); const num=inp?(inp.value||'').replace(/[^0-9]/g,''):''; const body=document.getElementById(ejId+'-cardio-body'); if(body) body.querySelectorAll('.ec-incl-chip').forEach(c=>{ const on=(num!==''&&String(c.textContent.trim())===String(num)); c.style.background=on?'#2f6fb0':'#fff'; c.style.color=on?'#fff':'#4a5562'; c.style.borderColor=on?'transparent':'#dfe4ea'; }); }
+function _ecRpeSet(ejId,v){ const gid=id=>document.getElementById(id); const inp=gid(ejId+'-ec-rpe'); if(inp) inp.value=String(v); const col=_rpeCol(v); const n=gid(ejId+'-ecrpe-n'); if(n)n.textContent=v; const d=gid(ejId+'-ecrpe-d'); if(d){d.textContent=_CARDIO_RPE[v][0];d.style.color=col;} const mk=gid(ejId+'-ecrpe-mk'); if(mk){mk.style.left=((v-1)/9*100)+'%';mk.style.display='';} const body=gid(ejId+'-cardio-body'); if(body) body.querySelectorAll('.ec-rpe-chip').forEach(c=>{ const on=parseInt(c.getAttribute('data-v'),10)===v; c.style.background=on?col:'#fff'; c.style.color=on?'#fff':'#4a5562'; c.style.borderColor=on?'transparent':'#dfe4ea'; }); }
+function _ecRpeSync(ejId){ const inp=document.getElementById(ejId+'-ec-rpe'); const v=parseInt(String(inp?inp.value:'').replace(/[^0-9].*$/,''),10); if(v>=1&&v<=10) _ecRpeSet(ejId,v); }
 function onSerieTipoChange(bloqueId) {
   refreshLetras(bloqueId);
   _renderSysbox(bloqueId);
@@ -24368,14 +24380,19 @@ function addEjercicio(bloqueId) {
     <div id="${ejId}-cardio-body" style="display:none;padding:2px 0 8px;">
       <div class="cardio-fields-grid">
         <div class="cardio-field"><label>ACTIVIDAD</label>
-          <select id="${ejId}-ec-actividad">${['Correr en cinta','Correr en calle','Caminata en cinta','Bicicleta estática','Elíptica','Remo ergómetro','Escalera','HIIT','Descanso activo','Otro'].map(a=>'<option>'+a+'</option>').join('')}</select></div>
-        <div class="cardio-field"><label>DURACIÓN</label><input id="${ejId}-ec-duracion" type="text" placeholder="ej: 20 min"></div>
-        <div class="cardio-field"><label>INTENSIDAD / ZONA FC</label><input id="${ejId}-ec-zona" type="text" placeholder="ej: Zona 2 / 65%"></div>
-        <div class="cardio-field"><label>VELOCIDAD (km/h)</label><input id="${ejId}-ec-velocidad" type="text" placeholder="ej: 6.5"></div>
-        <div class="cardio-field"><label>INCLINACIÓN (%)</label><input id="${ejId}-ec-inclinacion" type="text" placeholder="ej: 2%"></div>
-        <div class="cardio-field"><label>PAUSA</label><input id="${ejId}-ec-pausa" type="text" placeholder="ej: 1 min"></div>
-        <div class="cardio-field"><label>RPE (1-10)</label><input id="${ejId}-ec-rpe" type="text" placeholder="ej: 6/10"></div>
+          <select id="${ejId}-ec-actividad" onchange="_ecAuto('${ejId}')">${['Correr en cinta','Correr en calle','Caminata en cinta','Bicicleta estática','Elíptica','Remo ergómetro','Escalera','HIIT','Descanso activo','Otro'].map(a=>'<option>'+a+'</option>').join('')}</select></div>
+        <div class="cardio-field"><label>DURACIÓN</label><select id="${ejId}-ec-duracion">${_ecDurOpts()}</select></div>
+        <div class="cardio-field"><label>INTENSIDAD / ZONA FC</label><select id="${ejId}-ec-zona" onchange="_ecAuto('${ejId}')">${_ecZonaOpts()}</select></div>
+        <div class="cardio-field"><label>VELOCIDAD (km/h) <span style="font-size:9.5px;font-weight:800;color:#16a34a;background:#e7f7ee;border-radius:5px;padding:1px 6px;">AUTO</span></label><input id="${ejId}-ec-velocidad" type="text" placeholder="auto"></div>
+        <div class="cardio-field"><label>INCLINACIÓN (%)</label><input type="hidden" id="${ejId}-ec-inclinacion"><div style="display:flex;flex-wrap:wrap;gap:6px;">${_ecInclChips(ejId)}</div></div>
         <div class="cardio-field"><label>VUELTAS / SERIES</label><input id="${ejId}-ec-series" type="number" min="1" placeholder="ej: 3" title="Cuántas veces se repite (el alumno marca cada vuelta)"></div>
+      </div>
+      <div class="cardio-field" style="margin-top:8px;border-top:1px solid #eef1f6;padding-top:12px;"><label>RPE · PERCEPCIÓN DEL ESFUERZO (1–10)</label>
+        <input type="hidden" id="${ejId}-ec-rpe">
+        <div style="display:flex;align-items:baseline;gap:9px;margin:4px 0 9px;"><span id="${ejId}-ecrpe-n" style="font-size:22px;font-weight:900;color:#17315a;">—</span><span id="${ejId}-ecrpe-d" style="font-size:13px;font-weight:700;color:#6b7684;">Elegí un valor</span></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px;">${_ecRpeChips(ejId)}</div>
+        <div style="height:12px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#eab308 50%,#ef4444);position:relative;"><div id="${ejId}-ecrpe-mk" style="position:absolute;top:-4px;width:4px;height:20px;background:#17315a;border-radius:3px;transform:translateX(-50%);box-shadow:0 0 0 3px #fff;left:0%;display:none;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#8795a8;font-weight:600;margin-top:5px;"><span>1 · Muy fácil</span><span>5 · Moderado</span><span>10 · Máximo</span></div>
       </div>
       <div class="cardio-field cardio-obs-wrap" style="margin-top:8px;"><label>OBSERVACIONES</label>
         <textarea id="${ejId}-ec-obs" placeholder="instrucciones, progresión, notas…"></textarea></div>
@@ -24406,7 +24423,9 @@ function _setEjModo(ejId, modo){
   if(bf){ bf.style.background=cardio?'transparent':'#fff'; bf.style.color=cardio?'#888':'#1a1a2e'; }
   if(bc){ bc.style.background=cardio?'#fff':'transparent'; bc.style.color=cardio?'#1a1a2e':'#888'; }
   // Ocultar controles propios de fuerza en el encabezado cuando es cardio
-  if(cardio){ ['-barra-wrap','-incl-wrap','-manc-wrap'].forEach(function(s){ var e=document.getElementById(ejId+s); if(e) e.style.display='none'; }); }
+  if(cardio){ ['-barra-wrap','-incl-wrap','-manc-wrap'].forEach(function(s){ var e=document.getElementById(ejId+s); if(e) e.style.display='none'; });
+    try{ var ve=document.getElementById(ejId+'-ec-velocidad'); if(ve && !ve.value && typeof _ecAuto==='function') _ecAuto(ejId); }catch(e){}
+  }
 }
 
 // ══════════ OBJETIVO DE RENDIMIENTO Y PROGRESIÓN (por ejercicio) ══════════
