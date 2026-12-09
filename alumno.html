@@ -626,33 +626,44 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
   </div>
 </div>
 
-<div id="portada">
-  <div class="pt-bg" id="pt-bg"></div>
-  <div class="pt-inner">
-    <div class="pt-brand">
-      <img class="pt-logo" src="cc_portada.png" alt="Christian Cattaneo" onerror="this.src='https://cct-trainer.github.io/entrenamiento-laboratorio/cc_portada.png'">
-      <div class="pt-brand-name">CHRISTIAN CATTANEO</div>
-      <div class="pt-sep"><span class="ln"></span><span class="pt-brand-sub" data-i18n="entrenador">ENTRENADOR</span><span class="ln r"></span></div>
-      <div class="pt-sci" data-i18n="basado_ciencia">Entrenamiento basado en la ciencia</div>
+<div id="portada" style="background:#0b0e13;">
+  <div id="pt-bg" style="display:none;"></div>
+  <style>
+    #pt-av{width:52px!important;height:52px!important;margin-bottom:0!important;perspective:600px;flex-shrink:0;}
+    #pt-av .pt-coin{width:52px;height:52px;}
+    #pt-av .pt-face{font-size:19px;border-width:2px;}
+    #pt-plan::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ecc71;margin-right:7px;vertical-align:middle;}
+    #portada .ptn-lang .lang-opt{background:none!important;border:none!important;padding:0!important;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;}
+  </style>
+  <div style="position:relative;width:100%;max-width:400px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:26px 26px calc(24px + env(safe-area-inset-bottom,0));overflow:hidden;">
+    <div style="position:absolute;top:50%;right:-150px;transform:translateY(-50%);width:460px;height:460px;background:url('cc_portada.png') center/contain no-repeat;filter:grayscale(1) brightness(1.4) contrast(1.05);opacity:.07;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);pointer-events:none;z-index:0;"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(130% 80% at 85% 18%,rgba(47,128,237,.10),transparent 60%);pointer-events:none;z-index:0;"></div>
+    <div class="ptn-lang" id="pt-lang-wrap" style="position:absolute;top:20px;right:24px;display:flex;gap:10px;z-index:3;">
+      <button class="lang-opt" data-lang="es" onclick="_setLang('es')">ES</button>
+      <button class="lang-opt" data-lang="en" onclick="_setLang('en')">EN</button>
     </div>
-    <div class="pt-hero">
+    <div style="position:relative;z-index:2;text-align:center;margin-top:8px;">
+      <img src="cc_portada.png" onerror="this.src='https://cct-trainer.github.io/entrenamiento-laboratorio/cc_portada.png'" alt="CC" style="height:94px;width:auto;margin:0 auto 8px;display:block;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));">
+      <div style="font-size:15px;font-weight:900;letter-spacing:2px;color:#f2f6fc;">CHRISTIAN CATTANEO</div>
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:4px;color:#7f8ca3;margin-top:3px;" data-i18n="entrenador">ENTRENADOR</div>
+    </div>
+    <div style="position:relative;z-index:2;margin-top:26px;">
+      <h1 style="font-size:30px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.5px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5);color:#fff;"><span data-i18n="hero1">Tu próximo paso empieza</span> <span data-i18n="hero2" style="color:#2f80ed;">acá.</span></h1>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,.08);margin:22px 0 16px;position:relative;z-index:2;"></div>
+    <div style="display:flex;align-items:center;gap:12px;position:relative;z-index:2;">
       <div class="pt-av" id="pt-av">?</div>
-      <div class="pt-hello" data-i18n="hola">Hola,</div>
-      <div class="pt-name" id="pt-name">—</div>
-      <div id="pt-lang-wrap" style="display:flex;gap:6px;justify-content:center;margin:12px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:4px;width:fit-content;">
-        <button class="lang-opt" data-lang="es" onclick="_setLang('es')">ES</button>
-        <button class="lang-opt" data-lang="en" onclick="_setLang('en')">EN</button>
-      </div>
-      <div class="pt-frase" id="pt-frase"></div>
-      <div class="pt-plan" id="pt-plan"></div>
+      <div style="min-width:0;"><div style="font-size:16px;font-weight:800;color:#fff;"><span data-i18n="hola">Hola,</span> <span id="pt-name" style="text-transform:uppercase;">—</span></div><div style="margin-top:3px;"><span id="pt-plan" style="font-size:12px;color:#8aa0bd;font-weight:600;"></span></div></div>
     </div>
-    <div class="pt-foot">
-      <button class="pt-enter" onclick="entrarApp()"><span data-i18n="entrar_app">Entrar a mi espacio de entrenamiento</span> <span>›</span></button>
-      <button id="pt-install-btn" onclick="_instalarApp()" style="display:none;width:100%;margin-top:11px;background:rgba(143,176,214,.12);border:1px solid rgba(143,176,214,.4);color:#9fb4d2;border-radius:14px;padding:12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;align-items:center;justify-content:center;gap:8px;">↓ Agregar a mi celular</button>
-      <button onclick="_abrirTutorial()" style="width:100%;margin-top:11px;background:rgba(58,110,165,.14);border:1px solid rgba(58,110,165,.45);color:#5b93cf;border-radius:14px;padding:12px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;"><span style="width:20px;height:20px;border-radius:50%;background:#3A6EA5;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">?</span> Mirá cómo se usa la app en 1 minuto</button>
-      <button id="pt-coach-btn" onclick="_abrirModoEntrenador()" style="display:none;width:100%;margin-top:11px;background:transparent;border:1px solid rgba(143,176,214,.4);color:#9fb4d2;border-radius:14px;padding:12px;font-size:12.5px;font-weight:800;letter-spacing:.5px;cursor:pointer;font-family:inherit;display:none;align-items:center;justify-content:center;gap:8px;">Modo Entrenador</button>
-      <div class="pt-date" id="pt-date"></div>
+    <div id="pt-frase" style="display:none;"></div>
+    <button class="pt-enter" onclick="entrarApp()" style="margin-top:20px;width:100%;max-width:none;background:linear-gradient(135deg,#2f80ed,#1f6fe0);color:#fff;border:none;border-radius:14px;padding:17px 18px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 14px 30px -12px rgba(47,128,237,.7);position:relative;z-index:2;font-family:inherit;"><span data-i18n="entrar_app">Entrar</span><span style="font-size:18px;">→</span></button>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2;">
+      <button id="pt-install-btn" onclick="_instalarApp()" style="display:none;align-items:center;gap:12px;background:none;border:none;color:#aeb9cc;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:0;text-align:left;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">📱</span> <span data-i18n="agregar_cel">Agregar a mi celular</span></button>
+      <button onclick="_abrirTutorial()" style="display:flex;align-items:center;gap:12px;background:none;border:none;color:#aeb9cc;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:0;text-align:left;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">▶</span> <span data-i18n="tutorial_1min">Cómo usar la app · 1 min</span></button>
+      <button id="pt-coach-btn" onclick="_abrirModoEntrenador()" style="display:none;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid rgba(143,176,214,.3);color:#9fb4d2;border-radius:12px;padding:11px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;">Modo Entrenador</button>
     </div>
+    <div style="margin-top:auto;padding-top:22px;text-align:center;font-size:8.5px;letter-spacing:2.5px;color:#4e596e;font-weight:600;text-transform:uppercase;position:relative;z-index:2;" data-i18n="basado_ciencia">Entrenamiento basado en la ciencia</div>
+    <div id="pt-date" style="display:none;"></div>
   </div>
 </div>
 
@@ -896,7 +907,7 @@ const _I18N = {
     _dn: ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],
     _ds: ['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'],
     _locale: 'es-AR',
-    entrenador:'ENTRENADOR', basado_ciencia:'Entrenamiento basado en la ciencia', hola:'Hola,', entrar_app:'Entrar a mi espacio de entrenamiento',
+    entrenador:'ENTRENADOR', basado_ciencia:'Entrenamiento basado en la ciencia', hola:'Hola,', entrar_app:'Entrar', hero1:'Tu próximo paso empieza', hero2:'acá.', agregar_cel:'Agregar a mi celular', tutorial_1min:'Cómo usar la app · 1 min',
     idioma:'Idioma',
     que_entrenas:'¿Qué vas a entrenar hoy?',
     fuerza:'FUERZA', fuerza_sub:'Gimnasio · hipertrofia · fuerza',
@@ -938,7 +949,7 @@ const _I18N = {
     _dn: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
     _ds: ['MON','TUE','WED','THU','FRI','SAT','SUN'],
     _locale: 'en-US',
-    entrenador:'COACH', basado_ciencia:'Science-based training', hola:'Hi,', entrar_app:'Enter my training space',
+    entrenador:'COACH', basado_ciencia:'Science-based training', hola:'Hi,', entrar_app:'Enter', hero1:'Your next step starts', hero2:'here.', agregar_cel:'Add to my phone', tutorial_1min:'How to use the app · 1 min',
     idioma:'Language',
     que_entrenas:'What are you training today?',
     fuerza:'STRENGTH', fuerza_sub:'Gym · hypertrophy · strength',
@@ -1130,8 +1141,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261209121555 por un timestamp en cada deploy
-const _APP_VERSION = '20261209121555';
+// deploy.bat reemplaza 20261209124137 por un timestamp en cada deploy
+const _APP_VERSION = '20261209124137';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
