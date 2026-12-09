@@ -1141,8 +1141,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261209131034 por un timestamp en cada deploy
-const _APP_VERSION = '20261209131034';
+// deploy.bat reemplaza 20261209132454 por un timestamp en cada deploy
+const _APP_VERSION = '20261209132454';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -1736,12 +1736,58 @@ function _navRutina(){
 }
 // "Mis datos" dentro de Mi Perfil
 function _perfilAbrirDatos(){ var o=document.getElementById('evol-overlay'); if(o) o.style.display='none'; if(typeof goTab==='function') goTab('medidas'); }
-// "Ciclo": vista del mes con selector de meses, semanas y días (estilo tab-rutina)
-function _navCiclo(){
-  goTab('rutina');
-  var a=document.getElementById('nb-agenda'); if(a) a.classList.add('on');
-  var r=document.getElementById('nb-rutina'); if(r) r.classList.remove('on');
-  try{ window.scrollTo(0,0); }catch(e){}
+// "Ciclo": vista del AÑO — todos los meses de entrenamiento, por año
+function _navCiclo(){ goTab('agenda'); try{ window.scrollTo(0,0); }catch(e){} }
+let _cicloYear=null;
+const _CIC_MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const _CIC_MES_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function _cicloScan(){
+  const out={};
+  (_planesFuerza||[]).forEach((p,idx)=>{
+    if(!p) return;
+    const f=_planFecha(p); if(!f) return;
+    const d=new Date(String(f)+'T00:00:00'); if(isNaN(d)) return;
+    const y=d.getFullYear(), m=d.getMonth();
+    let n=0;
+    (p.semanasArray||[]).forEach(w=>{ const dias=(w&&w.dias)||{}; Object.keys(dias).forEach(k=>{ (dias[k]||[]).forEach(s=>{ if(s && ((s.bloques&&s.bloques.length)||(s.runBloques&&s.runBloques.length))) n++; }); }); });
+    out[y]=out[y]||{};
+    if(out[y][m]){ out[y][m].ses+=n; } else { out[y][m]={planIdx:idx, ses:n}; }
+  });
+  return out;
+}
+function _cicloSetYear(y){ _cicloYear=y; _renderCicloAnio(); }
+function _cicloAbrirMes(planIdx){ if(typeof _irASemana==='function') _irASemana(planIdx,0); }
+function _renderCicloAnio(){
+  const cont=document.getElementById('agenda-ctn'); if(!cont) return;
+  const en=(typeof _LANG!=='undefined'&&_LANG==='en'); const MES=en?_CIC_MES_EN:_CIC_MES;
+  const map=_cicloScan();
+  const years=Object.keys(map).map(Number).sort((a,b)=>a-b);
+  const css='<style>'
+    +'.cic-wrap{padding:2px 0 8px;}'
+    +'.cic-h{font-size:12px;color:var(--muted);font-weight:700;margin:2px 2px 12px;}'
+    +'.cic-years{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}'
+    +'.cic-yr{flex:1;min-width:78px;text-align:center;padding:11px;border-radius:12px;font-size:14px;font-weight:800;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;}'
+    +'.cic-yr.on{background:linear-gradient(135deg,#4a9eff,#2f6fb0);color:#fff;border-color:transparent;}'
+    +'.cic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}'
+    +'.cic-m{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:transform .12s;}'
+    +'.cic-m:active{transform:scale(.98);}'
+    +'.cic-mn{font-size:14.5px;font-weight:800;color:var(--text);}'
+    +'.cic-ms{font-size:11.5px;color:var(--muted);margin-top:3px;}'
+    +'.cic-bar{height:5px;border-radius:999px;background:rgba(74,158,255,.18);margin-top:11px;overflow:hidden;}'
+    +'.cic-bar i{display:block;height:100%;background:linear-gradient(90deg,#4a9eff,#2f6fb0);border-radius:999px;}'
+    +'.cic-m.off{opacity:.4;cursor:default;}'
+    +'.cic-m.off .cic-mn{color:var(--muted);}'
+    +'.cic-empty{text-align:center;color:var(--muted);font-size:13px;padding:40px 20px;}'
+    +'</style>';
+  if(!years.length){ cont.innerHTML=css+'<div class="cic-empty">'+(en?'No training months loaded yet.':'Todavía no hay meses de entrenamiento cargados.')+'</div>'; return; }
+  const nowY=new Date().getFullYear();
+  if(_cicloYear==null || !map[_cicloYear]) _cicloYear = (years.indexOf(nowY)>=0)?nowY:years[years.length-1];
+  const yearsHTML=years.map(y=>'<div class="cic-yr'+(y===_cicloYear?' on':'')+'" onclick="_cicloSetYear('+y+')">'+y+'</div>').join('');
+  const md=map[_cicloYear]||{};
+  const grid=MES.map((m,i)=>{ const d=md[i]; const n=d?d.ses:0;
+    return '<div class="cic-m'+(n?'':' off')+'"'+(n?(' onclick="_cicloAbrirMes('+d.planIdx+')"'):'')+'><div class="cic-mn">'+m+'</div><div class="cic-ms">'+(n?(n+' '+(en?(n===1?'session':'sessions'):(n===1?'sesión':'sesiones'))):'—')+'</div>'+(n?'<div class="cic-bar"><i style="width:100%"></i></div>':'')+'</div>';
+  }).join('');
+  cont.innerHTML=css+'<div class="cic-wrap"><div class="cic-h">'+(en?'Your training year':'Tu plan de entrenamiento del año')+'</div><div class="cic-years">'+yearsHTML+'</div><div class="cic-grid">'+grid+'</div></div>';
 }
 function _volverChooser() { _mostrarChooser(); }
 // ── Acceso del coach a los perfiles de sus alumnos ──
@@ -1958,7 +2004,7 @@ function goTab(t) {
   });
   if (t==='rutina'){ _modo='fuerza'; if(typeof renderRutina==='function' && _plan) renderRutina(); }
   if (t==='running') _modo='running';
-  if (t==='agenda')  renderAgenda();
+  if (t==='agenda')  _renderCicloAnio();
   if (t==='cargas')  renderComplementos();
   if (t==='medidas') renderMedidas();
   if (t==='running') renderRunning();
