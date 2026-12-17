@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mis medidas — Christian Cattaneo</title>
+<meta name="theme-color" content="#0d0d1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ficha de medidas - Christian Cattaneo">
+<meta property="og:description" content="Cargá tus medidas para tu seguimiento.">
+<meta property="og:image" content="https://cct-trainer.github.io/entrenamiento-laboratorio/cc_portada.png">
+<style>
+  :root{--bg:#0d0d1a;--card:#13132a;--cel:#2f80ed;--cel-d:#2f5f95;--text:#e8e8f0;--muted:#8a93ab;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.05);}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;}
+  .wrap{max-width:540px;margin:0 auto;padding:22px 20px 40px;}
+  .brand{text-align:center;margin-bottom:16px;}
+  .brand-name{font-size:16px;font-weight:900;letter-spacing:1px;font-style:italic;}
+  .brand-sub{font-size:10px;color:var(--muted);letter-spacing:3px;}
+  h1{font-size:21px;margin:6px 0 2px;} .sub{font-size:13px;color:var(--muted);margin:0 0 18px;}
+  label{display:block;font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--muted);margin:16px 0 6px;text-transform:uppercase;}
+  input,textarea{width:100%;background:var(--input);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:15px;color:var(--text);font-family:inherit;outline:none;}
+  input:focus,textarea:focus{border-color:var(--cel);}
+  textarea{resize:vertical;min-height:60px;}
+  .row{display:flex;gap:10px;} .row>div{flex:1;}
+  .sec{font-size:12px;font-weight:900;letter-spacing:.5px;color:#cfe0ff;margin:24px 0 2px;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:6px;}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px;}
+  .btn{width:100%;margin-top:26px;background:linear-gradient(135deg,var(--cel),var(--cel-d));color:#fff;border:none;border-radius:13px;padding:16px;font-size:15px;font-weight:900;cursor:pointer;}
+  .btn:disabled{opacity:.6;}
+  .err{color:#f87171;font-size:12px;margin-top:10px;text-align:center;min-height:14px;}
+  #ok{display:none;text-align:center;padding:40px 10px;}
+  #ok .big{font-size:52px;} #ok h2{font-size:21px;margin:14px 0 8px;} #ok p{font-size:14px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="brand-name">CHRISTIAN CATTANEO</div><div class="brand-sub">ENTRENADOR</div></div>
+
+  <div id="formView">
+    <h1>Tus medidas</h1>
+    <p class="sub">Tomate las medidas con una cinta métrica, relajado, y cargalas acá. Es rápido y sirve para ver tu evolución.</p>
+
+    <div class="sec">Peso</div>
+    <div class="row">
+      <div><label>Fecha</label><input id="fecha" type="date"></div>
+      <div><label>Peso (kg)</label><input id="peso" type="number" inputmode="decimal" placeholder="Ej: 75"></div>
+    </div>
+    <label>% de grasa <span style="text-transform:none;font-weight:600;">(si lo tenés, opcional)</span></label>
+    <input id="grasa" type="number" inputmode="decimal" placeholder="Ej: 18">
+
+    <div class="sec">Circunferencias (cm)</div>
+    <div class="hint">Medí siempre del mismo lado y en el mismo punto, sin apretar la cinta.</div>
+    <div class="row"><div><label>Cuello</label><input id="cuello" type="number" inputmode="decimal" placeholder="38"></div><div><label>Pecho</label><input id="pecho" type="number" inputmode="decimal" placeholder="100"></div></div>
+    <div class="row"><div><label>Cintura</label><input id="cintura" type="number" inputmode="decimal" placeholder="82"></div><div><label>Cadera</label><input id="cadera" type="number" inputmode="decimal" placeholder="100"></div></div>
+    <div class="row"><div><label>Brazo relajado</label><input id="brazoRel" type="number" inputmode="decimal" placeholder="33"></div><div><label>Brazo contraído</label><input id="brazoCon" type="number" inputmode="decimal" placeholder="36"></div></div>
+    <div class="row"><div><label>Muslo</label><input id="muslo" type="number" inputmode="decimal" placeholder="56"></div><div><label>Pantorrilla</label><input id="pantorrilla" type="number" inputmode="decimal" placeholder="38"></div></div>
+
+    <div class="sec">¿Cómo te sentís?</div>
+    <label>Comentario para tu entrenador <span style="text-transform:none;font-weight:600;">(opcional)</span></label>
+    <textarea id="nota" placeholder="Energía, descanso, cómo venís con el plan..."></textarea>
+
+    <div class="err" id="err"></div>
+    <button class="btn" id="btn-enviar" onclick="enviar()">Enviar mis medidas ✓</button>
+  </div>
+
+  <div id="ok">
+    <div class="big">✅</div>
+    <h2>¡Listo, gracias!</h2>
+    <p>Christian ya tiene tus medidas para seguir tu evolución.</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:'AIzaSyDkSgbqAJJRdlLwzcn-2vSMjVIUJbkVUGQ',authDomain:'entrenamiento-laboratorio.firebaseapp.com',projectId:'entrenamiento-laboratorio',storageBucket:'entrenamiento-laboratorio.firebasestorage.app',messagingSenderId:'399177627945',appId:'1:399177627945:web:2b4fef0894480f70dc1f38'};
+let _db=null; try{ firebase.initializeApp(CFG); _db=firebase.firestore(); }catch(e){ console.warn('firebase',e); }
+
+const params=new URLSearchParams(location.search);
+let ALID=params.get('id'); const SLUG=params.get('u');
+try{ document.getElementById('fecha').value=new Date().toISOString().slice(0,10); }catch(e){}
+
+async function _resolver(){
+  if(ALID) return ALID;
+  if(SLUG && _db){ try{ const q=await _db.collection('alumnos').where('slug','==',SLUG).limit(1).get(); if(!q.empty) return q.docs[0].id; }catch(e){} }
+  return null;
+}
+const FIELDS=['peso','grasa','cuello','pecho','cintura','cadera','brazoRel','brazoCon','muslo','pantorrilla'];
+async function enviar(){
+  const err=document.getElementById('err'); err.textContent='';
+  const id=await _resolver();
+  if(!id){ err.textContent='Enlace no válido. Pedile a tu entrenador que te reenvíe el link.'; return; }
+  const d={ fecha:(document.getElementById('fecha').value||new Date().toISOString().slice(0,10)), nota:(document.getElementById('nota').value||'').trim(), createdAt:new Date().toISOString() };
+  FIELDS.forEach(f=>{ const v=(document.getElementById(f).value||'').trim(); if(v!=='') d[f]=v; });
+  if(!d.peso && !d.cintura){ err.textContent='Cargá al menos el peso o la cintura.'; return; }
+  const btn=document.getElementById('btn-enviar'); btn.disabled=true; btn.textContent='Enviando…';
+  try{
+    if(!_db) throw new Error('sin conexión');
+    await _db.collection('alumnos').doc(id).collection('medidas_alumno').add(d);
+    document.getElementById('formView').style.display='none';
+    document.getElementById('ok').style.display='block';
+    window.scrollTo(0,0);
+  }catch(e){ console.error(e); err.textContent='No se pudo enviar. Revisá tu conexión e intentá de nuevo.'; btn.disabled=false; btn.textContent='Enviar mis medidas ✓'; }
+}
+</script>
+</body>
+</html>
