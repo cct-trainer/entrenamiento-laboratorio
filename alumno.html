@@ -1141,8 +1141,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261217194132 por un timestamp en cada deploy
-const _APP_VERSION = '20261217194132';
+// deploy.bat reemplaza 20261217205120 por un timestamp en cada deploy
+const _APP_VERSION = '20261217205120';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -9978,8 +9978,8 @@ function renderSesion() {
       const _grupo   = _tc(b.nombre||b.tipo||'');        // grupo muscular / nombre del bloque → badge dorado
       const _serieLbl= _tc(b.serieTipo||'');             // tipo de serie → banda azul
       const _st = _adap[bi];
-      // Bloque sacado en la versión de tiempo elegida → barra compacta (con opción "Ver igual")
-      if(_st && _st.removed && !_verIgualSet[_tiempoKey()+'_'+bi]){
+      // (Desactivado a pedido de Chris: los bloques SIEMPRE se muestran activos, no se sacan por la versión de tiempo)
+      if(false){
         return '<div style="background:var(--card);border:1px dashed rgba(128,140,170,.4);border-radius:12px;padding:11px 13px;margin-bottom:11px;opacity:.72;">'
           +'<div style="display:flex;align-items:center;gap:10px;">'
             +'<span style="font-size:15px;color:#8891a5;">✕</span>'
