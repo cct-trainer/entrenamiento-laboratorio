@@ -1141,8 +1141,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261217205120 por un timestamp en cada deploy
-const _APP_VERSION = '20261217205120';
+// deploy.bat reemplaza 20261222163557 por un timestamp en cada deploy
+const _APP_VERSION = '20261222163557';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -9876,6 +9876,29 @@ function _faseCintaHTML(){
     +(en?'PHASE: ':'FASE: ')+String(f.nombre).toUpperCase().replace(/</g,'&lt;')
     +'<span style="margin-left:auto;font-weight:800;color:'+col+';font-size:10.5px;">'+(en?'Week ':'Semana ')+f.sem+(en?' of ':' de ')+f.total+'</span></div>';
 }
+// ── Entrenamiento en pareja: pestañas por bloque en la app del alumno ──
+let _bloquePersonaAl = {};   // clave sem_dia_mod_bi → 0|1
+function _bpKeyAl(bi){ return _semIdx+'_'+_diaIdx+'_'+_diaModTab+'_'+bi; }
+function _nomPersonaAl(p){
+  if(p===1){ return (_data && (_data.nombre2 || (_data.perfil&&_data.perfil.nombre2))) || 'Persona 2'; }
+  return (_data && ((_data.perfil&&_data.perfil.nombre)||_data.nombre)) || 'Persona 1';
+}
+// Variante del bloque que se muestra ahora (persona 1 = campos base · persona 2 = b.pB)
+function _bloqueEfectivoAl(b,bi){
+  if(!b || !b.pB) return b;
+  const act = _bloquePersonaAl[_bpKeyAl(bi)]|0;
+  return (act===1) ? Object.assign({}, b.pB) : b;
+}
+// Pestañas del bloque (solo si el bloque tiene variante de 2ª persona)
+function _parTabsAlumno(b,bi){
+  if(!b || !b.pB) return '';
+  const act = _bloquePersonaAl[_bpKeyAl(bi)]|0;
+  const esc=s=>String(s==null?'':s).replace(/</g,'&lt;');
+  const tab=(p)=> '<div onclick="_switchBloquePersonaAl('+bi+','+p+')" style="padding:6px 16px 8px;border:1px solid #2a3550;border-bottom:none;border-radius:10px 10px 0 0;font-size:12px;font-weight:800;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(act===p?'background:#3A6EA5;color:#fff;border-color:#3A6EA5;border-top:2px solid var(--gold);':'background:transparent;color:var(--muted);')+'">'+esc(_nomPersonaAl(p))+'</div>';
+  return '<div style="display:flex;gap:4px;padding:0 6px;margin-bottom:-1px;position:relative;z-index:2;">'+tab(0)+tab(1)+'</div>';
+}
+function _switchBloquePersonaAl(bi,p){ _bloquePersonaAl[_bpKeyAl(bi)]=p; renderSesion(); }
+
 function renderSesion() {
   const ctn=document.getElementById('sesion-ctn');
   if (_diaIdx===null||!_plan) { ctn.innerHTML=''; return; }
@@ -9974,6 +9997,9 @@ function renderSesion() {
     '</div>'+
     (_hasMov ? '<div id="mov-histbar"><button class="hb" id="mov-undo" title="'+(_LANG==='en'?'Undo':'Deshacer')+'" onclick="_movUndoFn()" disabled>&#8630;</button><button class="hb" id="mov-redo" title="'+(_LANG==='en'?'Redo':'Rehacer')+'" onclick="_movRedoFn()" disabled>&#8631;</button></div>' : '')+
     ses.bloques.map((b,bi) => {
+      const __parTabs = _parTabsAlumno(b,bi);
+      b = _bloqueEfectivoAl(b,bi);
+      return __parTabs + (function(){
       const letra='ABCDEFGHIJ'[bi]||(bi+1);
       const _grupo   = _tc(b.nombre||b.tipo||'');        // grupo muscular / nombre del bloque → badge dorado
       const _serieLbl= _tc(b.serieTipo||'');             // tipo de serie → banda azul
@@ -10039,6 +10065,7 @@ function renderSesion() {
       return '<div class="blk pfill '+((window._sccFaseCls&&window._sccFaseCls[bi])||'')+'" style="margin-bottom:16px;">'+
         '<div class="blk-body" style="padding:2px 0 0;">'+_blockHeaderV2(b)+_sysDescHTML(b)+ejesHTML+_partHTML+_blkDoneBtn+_porqueBloqueHTML(b)+'</div>'+
       '</div>';
+      })();
     }).join('');
 
   // Botón "Terminé mi entrenamiento" (o estado completado)
