@@ -604,6 +604,13 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 @keyframes _sesOpen{from{transform:translateY(40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
 #sesion-ctn.anim-open{animation:_sesOpen .3s cubic-bezier(.22,.9,.3,1);}
 @media (prefers-reduced-motion: reduce){ #sesion-ctn.anim-open{animation:none;} }
+/* ── Entrenamiento en pareja: pestañas segmentadas unidas al bloque ── */
+.par-card{border:1px solid #2a3b57;border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--card,#16233c);box-shadow:0 12px 30px -16px rgba(0,0,0,.6);}
+.par-card>.blk{margin-bottom:0!important;border-radius:0!important;border-left:none!important;border-right:none!important;border-bottom:none!important;box-shadow:none!important;}
+.par-tabs{position:relative;display:flex;padding:5px;background:#0d1626;border-bottom:1px solid #223450;}
+.par-tabs .par-pill{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);border-radius:10px;background:linear-gradient(135deg,#3A6EA5,#2b547f);box-shadow:0 6px 16px -7px rgba(58,110,165,.9);transition:left .25s cubic-bezier(.4,0,.2,1);}
+.par-tabs .par-st{position:relative;z-index:2;flex:1;text-align:center;padding:9px 6px;font-size:12.5px;font-weight:800;letter-spacing:.3px;color:var(--muted,#8aa0b6);cursor:pointer;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.par-tabs .par-st.on{color:#fff;}
 </style>
 </head>
 <body>
@@ -1141,8 +1148,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261222163557 por un timestamp en cada deploy
-const _APP_VERSION = '20261222163557';
+// deploy.bat reemplaza 20261222165617 por un timestamp en cada deploy
+const _APP_VERSION = '20261222165617';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -9889,13 +9896,13 @@ function _bloqueEfectivoAl(b,bi){
   const act = _bloquePersonaAl[_bpKeyAl(bi)]|0;
   return (act===1) ? Object.assign({}, b.pB) : b;
 }
-// Pestañas del bloque (solo si el bloque tiene variante de 2ª persona)
+// Pestañas segmentadas del bloque (solo si el bloque tiene variante de 2ª persona)
 function _parTabsAlumno(b,bi){
   if(!b || !b.pB) return '';
   const act = _bloquePersonaAl[_bpKeyAl(bi)]|0;
   const esc=s=>String(s==null?'':s).replace(/</g,'&lt;');
-  const tab=(p)=> '<div onclick="_switchBloquePersonaAl('+bi+','+p+')" style="padding:6px 16px 8px;border:1px solid #2a3550;border-bottom:none;border-radius:10px 10px 0 0;font-size:12px;font-weight:800;cursor:pointer;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(act===p?'background:#3A6EA5;color:#fff;border-color:#3A6EA5;border-top:2px solid var(--gold);':'background:transparent;color:var(--muted);')+'">'+esc(_nomPersonaAl(p))+'</div>';
-  return '<div style="display:flex;gap:4px;padding:0 6px;margin-bottom:-1px;position:relative;z-index:2;">'+tab(0)+tab(1)+'</div>';
+  const st=(p)=> '<div class="par-st'+(act===p?' on':'')+'" onclick="_switchBloquePersonaAl('+bi+','+p+')">'+esc(_nomPersonaAl(p))+'</div>';
+  return '<div class="par-tabs"><div class="par-pill" style="left:'+(act===0?'5px':'calc(50%)')+';"></div>'+st(0)+st(1)+'</div>';
 }
 function _switchBloquePersonaAl(bi,p){ _bloquePersonaAl[_bpKeyAl(bi)]=p; renderSesion(); }
 
@@ -9999,7 +10006,7 @@ function renderSesion() {
     ses.bloques.map((b,bi) => {
       const __parTabs = _parTabsAlumno(b,bi);
       b = _bloqueEfectivoAl(b,bi);
-      return __parTabs + (function(){
+      const __blkHTML = (function(){
       const letra='ABCDEFGHIJ'[bi]||(bi+1);
       const _grupo   = _tc(b.nombre||b.tipo||'');        // grupo muscular / nombre del bloque → badge dorado
       const _serieLbl= _tc(b.serieTipo||'');             // tipo de serie → banda azul
@@ -10066,6 +10073,7 @@ function renderSesion() {
         '<div class="blk-body" style="padding:2px 0 0;">'+_blockHeaderV2(b)+_sysDescHTML(b)+ejesHTML+_partHTML+_blkDoneBtn+_porqueBloqueHTML(b)+'</div>'+
       '</div>';
       })();
+      return __parTabs ? ('<div class="par-card">'+__parTabs+__blkHTML+'</div>') : __blkHTML;
     }).join('');
 
   // Botón "Terminé mi entrenamiento" (o estado completado)
