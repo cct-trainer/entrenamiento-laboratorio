@@ -1119,6 +1119,23 @@ const FASES_MACRO = [
   { n:'Realización + Reacumulación', obj:'Expresar ganancias y preparar un nuevo ciclo', par:'Peak breve · descarga · retorno progresivo al volumen', color:'#a855f7' }
 ];
 function _planFecha(p){ return (p && (p.fecha || (p.semanasArray && p.semanasArray[0] && p.semanasArray[0].fechaInicio))) || ''; }
+// Semana que corresponde a HOY. Si una semana no tiene fechaInicio, la calcula desde el inicio del mes + 7 días por semana.
+function _semActualIdx(plan){
+  const sems = (plan && plan.semanasArray) || [];
+  if(!sems.length) return 0;
+  const base = (sems[0] && sems[0].fechaInicio) || (plan && plan.fecha) || '';
+  const _fiDe = (i)=>{
+    if(sems[i] && sems[i].fechaInicio) return sems[i].fechaInicio;
+    if(base){ const d=new Date(base+'T12:00:00'); d.setDate(d.getDate()+i*7); return d.toISOString().slice(0,10); }
+    return '';
+  };
+  const hs = new Date().toISOString().slice(0,10);
+  // 1) semana cuyo rango [inicio, inicio+6] contiene hoy
+  for(let i=0;i<sems.length;i++){ const fi=_fiDe(i); if(fi){ const d=new Date(fi+'T12:00:00'); d.setDate(d.getDate()+6); const fin=d.toISOString().slice(0,10); if(hs>=fi && hs<=fin) return i; } }
+  // 2) si no cae en ninguna, la última que ya empezó
+  let last=-1; for(let i=0;i<sems.length;i++){ const fi=_fiDe(i); if(fi && fi<=hs) last=i; }
+  return last>=0 ? last : 0;
+}
 function _faseDePlan(plan){
   if (plan && plan.faseMacro != null) return { idx: Math.max(0, Math.min(3, plan.faseMacro)) };
   const ord = [..._planesFuerza].filter(Boolean).sort((a,b)=>{
@@ -1148,8 +1165,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261222165617 por un timestamp en cada deploy
-const _APP_VERSION = '20261222165617';
+// deploy.bat reemplaza 20261222174814 por un timestamp en cada deploy
+const _APP_VERSION = '20261222174814';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -1448,10 +1465,7 @@ const TIPOS_RUN = {
       _runSemanas.forEach((s,i)=>{ if(s.fechaInicio && s.fechaInicio<=_hr) _ri=i; });
       _runSemIdx = _ri; }
     if (_plan) {
-      const hoy = new Date().toISOString().slice(0,10);
-      let found = 0;
-      (_plan.semanasArray||[]).forEach((s,i) => { if (s.fechaInicio && s.fechaInicio <= hoy) found = i; });
-      _semIdx = found;
+      _semIdx = _semActualIdx(_plan);
     }
     render();
     _novInit();
@@ -2252,13 +2266,8 @@ function _switchPlan(idx) {
   _planIdx = idx;
   _plan = _planesFuerza[idx];
   _diaIdx = null;
-  // Ir a la semana actual del nuevo plan
-  if (_plan) {
-    const hoy = new Date().toISOString().slice(0,10);
-    let found = 0;
-    (_plan.semanasArray||[]).forEach((s,i) => { if (s.fechaInicio && s.fechaInicio <= hoy) found = i; });
-    _semIdx = found;
-  }
+  // Ir a la semana actual del nuevo plan (según la fecha de hoy)
+  if (_plan) { _semIdx = _semActualIdx(_plan); }
   const planEl = document.getElementById('al-plan');
   if (planEl && _plan) planEl.textContent = (_plan.nombre||'Plan activo').toUpperCase();
   renderRutina();
