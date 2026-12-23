@@ -653,6 +653,7 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
       <img src="cc_portada.png" onerror="this.src='https://cct-trainer.github.io/entrenamiento-laboratorio/cc_portada.png'" alt="CC" style="height:94px;width:auto;margin:0 auto 8px;display:block;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));">
       <div style="font-size:15px;font-weight:900;letter-spacing:2px;color:#f2f6fc;">CHRISTIAN CATTANEO</div>
       <div style="font-size:8.5px;font-weight:700;letter-spacing:4px;color:#7f8ca3;margin-top:3px;" data-i18n="entrenador">ENTRENADOR</div>
+      <div id="pt-version" style="display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 12px;border-radius:999px;background:rgba(47,128,237,.14);border:1px solid rgba(47,128,237,.4);color:#bcd6fb;font-size:11.5px;font-weight:800;"><span style="width:6px;height:6px;border-radius:50%;background:#2ecc71;"></span><span><span data-i18n="app_actualizada">App actualizada</span> · 2.7</span></div>
     </div>
     <div style="position:relative;z-index:2;margin-top:26px;">
       <h1 style="font-size:30px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.5px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5);color:#fff;"><span data-i18n="hero1">Tu próximo paso empieza</span> <span data-i18n="hero2" style="color:#2f80ed;">acá.</span></h1>
@@ -914,7 +915,7 @@ const _I18N = {
     _dn: ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],
     _ds: ['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'],
     _locale: 'es-AR',
-    entrenador:'ENTRENADOR', basado_ciencia:'Entrenamiento basado en la ciencia', hola:'Hola,', entrar_app:'Entrar', hero1:'Tu próximo paso empieza', hero2:'acá.', agregar_cel:'Agregar a mi celular', tutorial_1min:'Cómo usar la app · 1 min',
+    entrenador:'ENTRENADOR', app_actualizada:'App actualizada', basado_ciencia:'Entrenamiento basado en la ciencia', hola:'Hola,', entrar_app:'Entrar', hero1:'Tu próximo paso empieza', hero2:'acá.', agregar_cel:'Agregar a mi celular', tutorial_1min:'Cómo usar la app · 1 min',
     idioma:'Idioma',
     que_entrenas:'¿Qué vas a entrenar hoy?',
     fuerza:'FUERZA', fuerza_sub:'Gimnasio · hipertrofia · fuerza',
@@ -956,7 +957,7 @@ const _I18N = {
     _dn: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
     _ds: ['MON','TUE','WED','THU','FRI','SAT','SUN'],
     _locale: 'en-US',
-    entrenador:'COACH', basado_ciencia:'Science-based training', hola:'Hi,', entrar_app:'Enter', hero1:'Your next step starts', hero2:'here.', agregar_cel:'Add to my phone', tutorial_1min:'How to use the app · 1 min',
+    entrenador:'COACH', app_actualizada:'App updated', basado_ciencia:'Science-based training', hola:'Hi,', entrar_app:'Enter', hero1:'Your next step starts', hero2:'here.', agregar_cel:'Add to my phone', tutorial_1min:'How to use the app · 1 min',
     idioma:'Language',
     que_entrenas:'What are you training today?',
     fuerza:'STRENGTH', fuerza_sub:'Gym · hypertrophy · strength',
@@ -1165,8 +1166,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261223000502 por un timestamp en cada deploy
-const _APP_VERSION = '20261223000502';
+// deploy.bat reemplaza 20261223140013 por un timestamp en cada deploy
+const _APP_VERSION = '20261223140013';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -1376,6 +1377,8 @@ const TIPOS_RUN = {
     const doc = await db.collection('alumnos').doc(id).get();
     if (!doc.exists) return showErr('Todavía no hay datos para este alumno. Pedile a tu coach que sincronice el portal desde su aplicación.');
     _data = doc.data();
+    // Alumno que ya creó su cuenta en la app nueva: el link viejo lo lleva solo.
+    if(_data.mudado && /github\.io$/.test(location.hostname)) return location.replace(_data.mudado);
 
     // ── Portadas: las fotos de las sesiones viven en una subcolección aparte (no inflan el documento).
     // Resolvemos las referencias (imagenRef) y rellenamos ses.imagen en memoria. Si algo falla, la

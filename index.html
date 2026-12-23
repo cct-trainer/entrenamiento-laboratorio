@@ -27176,6 +27176,7 @@ function _compGuardarLocal() {
 }
 function _compEnsureDb() {
   if (window._db) return true;
+  if (_coachViejo()) return false;
   try {
     if (typeof firebase !== 'undefined') {
       if (!firebase.apps.length) firebase.initializeApp({apiKey:'AIzaSyDkSgbqAJJRdlLwzcn-2vSMjVIUJbkVUGQ',authDomain:'entrenamiento-laboratorio.firebaseapp.com',projectId:'entrenamiento-laboratorio',storageBucket:'entrenamiento-laboratorio.firebasestorage.app',messagingSenderId:'399177627945',appId:'1:399177627945:web:2b4fef0894480f70dc1f38'});
@@ -30031,7 +30032,24 @@ async function abrirMetricas(){
   document.body.appendChild(ov);
 }
 
+// El Coach se mudó a app.entrenadorcattaneo.com. Esta copia vieja ya no guarda en la nube (pisaría lo nuevo).
+// Para volver a usarla en una emergencia: abrir con ?viejo=1 al final de la dirección.
+function _coachViejo(){ return !window.CC_SERVIDOR && !/[?&]viejo=1/.test(location.search); }
+function _avisoCoachMudado(){
+  if (document.getElementById('cc-mudado')) return;
+  var d=document.createElement('div'); d.id='cc-mudado';
+  d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(18,26,48,.94);display:flex;align-items:center;justify-content:center;padding:20px;font-family:\'Segoe UI\',Arial,sans-serif;';
+  var b='display:block;width:100%;box-sizing:border-box;padding:13px;border-radius:10px;font-size:14px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;margin-top:10px;';
+  d.innerHTML='<div style="background:#fff;border-radius:16px;max-width:440px;padding:26px;color:#1a2a4a;"><div style="font-size:20px;font-weight:900;margin-bottom:8px;">Tu Coach se mudó</div>'
+    +'<div style="font-size:14px;line-height:1.5;color:#55607a;">Ahora trabajás desde tu página. Esta es la copia vieja: lo que cambies acá no se guarda en la nube ni les llega a tus alumnos.</div>'
+    +'<a href="https://app.entrenadorcattaneo.com/panel.html" style="'+b+'background:#2b4160;color:#fff;">Ir al Coach nuevo</a>'
+    +'<button onclick="exportarRespaldoLocal()" style="'+b+'background:#eef3fb;border:1px solid #cfe0f3;color:#2f5f95;">Descargar respaldo de esta copia</button>'
+    +'<button onclick="document.getElementById(\'cc-mudado\').remove()" style="'+b+'background:none;border:none;color:#8795ab;font-weight:600;margin-top:4px;">Solo mirar</button></div>';
+  document.body.appendChild(d);
+}
+
 function initFirebase() {
+  if (_coachViejo()) { _avisoCoachMudado(); try { _syncStatusIcon('⚠️', 'Copia vieja: no guarda en la nube'); } catch(e) {} return; }
   try {
     var config = {
       apiKey: 'AIzaSyDkSgbqAJJRdlLwzcn-2vSMjVIUJbkVUGQ',
