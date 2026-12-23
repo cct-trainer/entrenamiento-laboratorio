@@ -769,6 +769,21 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
     </button>
   </div>
 
+  <style>
+  .nv-av{position:relative;flex-shrink:0;line-height:0;}
+  .nv-av>.avatar{line-height:normal;}
+  .nv-gorro{position:absolute;width:50px;height:auto;left:-11px;top:-20px;transform:rotate(-24deg) scaleX(-1);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));}
+  .hdr.nv{padding-top:calc(24px + env(safe-area-inset-top,0));border-bottom-color:transparent;box-shadow:none;}
+  .nv-guirnalda{display:block;width:100%;height:auto;margin:-6px 0 -4px;position:relative;z-index:91;pointer-events:none;}
+  </style>
+  <script>
+  (function(){ if(!window._NAVIDAD) return; try{ var h=document.querySelector('#app .hdr'), av=document.getElementById('av'); h.classList.add('nv');
+    var w=document.createElement('div'); w.className='nv-av'; av.parentNode.insertBefore(w,av); w.appendChild(av);
+    var g=new Image(); g.className='nv-gorro'; g.alt=''; g.onerror=function(){ g.remove(); }; g.src='cc_gorro.png'; w.appendChild(g);
+    var b=new Image(); b.className='nv-guirnalda'; b.alt=''; b.width=1200; b.height=100; b.onerror=function(){ b.remove(); }; b.src='cc_guirnalda.png'; h.parentNode.insertBefore(b,h.nextSibling);
+    // Al bajar por la rutina la guirnalda se va con la página y la barra recupera su línea normal.
+    var s=function(){ h.style.borderBottomColor=window.scrollY>12?'var(--border)':''; b.style.zIndex=window.scrollY>12?1:91; }; window.addEventListener('scroll',s,{passive:true}); }catch(e){} })();
+  </script>
   <div id="novedades-banner" style="display:none;"></div>
 
   <div class="tab on" id="tab-rutina">
@@ -1185,8 +1200,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261223145129 por un timestamp en cada deploy
-const _APP_VERSION = '20261223145129';
+// deploy.bat reemplaza 20261223150342 por un timestamp en cada deploy
+const _APP_VERSION = '20261223150342';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
