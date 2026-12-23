@@ -1165,8 +1165,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261222174814 por un timestamp en cada deploy
-const _APP_VERSION = '20261222174814';
+// deploy.bat reemplaza 20261223000502 por un timestamp en cada deploy
+const _APP_VERSION = '20261223000502';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -3675,8 +3675,9 @@ function _evolNombreEj(s, uid, nombres){
     if(!pl) pl=planes[0];
     var sem=(pl && pl.semanasArray)?pl.semanasArray[s.sem]:null;
     var ses=sem && sem.dias && sem.dias[s.dia] ? sem.dias[s.dia][s.mod||0] : null;
-    var ej=ses && ses.bloques && ses.bloques[bi] && ses.bloques[bi].ejercicios ? ses.bloques[bi].ejercicios[ei] : null;
-    if(ej){ var n=(typeof _nomEj==='function'?_nomEj(ej):(ej.nombre||'')); if(n && !/^b\d+e\d+$/.test(String(n).trim())) return n; }
+    var _bq=ses && ses.bloques ? (bi>=100 ? ((ses.bloques[bi-100]||{}).pB) : ses.bloques[bi]) : null;
+    var ej=_bq && _bq.ejercicios ? _bq.ejercicios[ei] : null;
+    if(ej){ var n=(typeof _nomEj==='function'?_nomEj(ej):(ej.nombre||'')); if(n && !/^b\d+e\d+$/.test(String(n).trim())) return _nomConPersona(n,bi); }
   }catch(e){}
   return '';
 }
@@ -9024,13 +9025,13 @@ function _historiaResumen(){
   const g=function(k,f){ try{ return _getEdit(k,f); }catch(e){ return ''; } };
   // Recolectar ejercicios + series realizadas
   const items=[]; let totSeries=0; let pr=null; // pr = {nombre, real, plan}
-  (ses.bloques||[]).forEach(function(b,bi){ (b.ejercicios||[]).forEach(function(ej,ei){
+  _bloquesConPareja(ses).forEach(function(_x){ var b=_x[0], bi=_x[1]; (b.ejercicios||[]).forEach(function(ej,ei){
     if(!ej) return;
     const uid='b'+bi+'e'+ei;
     const sp=_semIdx+'_'+_diaIdx+'_'+uid;
     const sust=g(sp,'sust');
     const subEj=(sust && typeof _bibFind==='function')?_bibFind(sust):null;
-    const nombre=sust || (typeof _nomEj==='function'?_nomEj(ej):(ej.nombre||'')) || 'Ejercicio';
+    const nombre=_nomConPersona(sust || (typeof _nomEj==='function'?_nomEj(ej):(ej.nombre||'')) || 'Ejercicio', bi);
     const musStr=subEj ? [].concat(subEj.principales||[]).filter(Boolean).join(' · ')
                        : (Array.isArray(ej.principales)?ej.principales.join(' · '):(Array.isArray(ej.musculos)?ej.musculos.join(' · '):(ej.musculos||'')));
     const series=(Array.isArray(ej.series)&&ej.series.length)?ej.series:[];
@@ -9182,7 +9183,7 @@ async function _terminarEntrenamiento(){
   Object.keys(_pesoEdits||{}).forEach(k => { if (k.indexOf(pref)===0) resultados[k] = _pesoEdits[k]; });
   // Técnicas aplicadas en esta sesión (para el historial del coach)
   const tecnicas = [];
-  (ses.bloques||[]).forEach(function(b,bi){ (b.ejercicios||[]).forEach(function(ej,ei){
+  _bloquesConPareja(ses).forEach(function(_x){ var b=_x[0], bi=_x[1]; (b.ejercicios||[]).forEach(function(ej,ei){
     if(ej && ej.tecnica){ const t=ej.tecnica; const lbl = (t.familia==='FST-7'?((t.fst&&t.fst.variante)||'FST-7'):(t.tecnica||'')); if(lbl) tecnicas.push({ uid:'b'+bi+'e'+ei, nombre:ej.nombre||'', tecnica:lbl }); }
   }); });
   // Devolución final que escribió el alumno
@@ -9206,9 +9207,9 @@ async function _terminarEntrenamiento(){
   // Registro de completado (con los resultados adentro). No se crea semana nueva.
   // Nombres de los ejercicios en el momento de terminar (para el Registro de cargas del coach, aunque el plan cambie)
   const ejerciciosNombres = {};
-  (ses.bloques||[]).forEach(function(b,bi){ (b.ejercicios||[]).forEach(function(ej,ei){
+  _bloquesConPareja(ses).forEach(function(_x){ var b=_x[0], bi=_x[1]; (b.ejercicios||[]).forEach(function(ej,ei){
     const uid='b'+bi+'e'+ei; const sp=_semIdx+'_'+_diaIdx+'_'+uid; let sust=''; try{ sust=_getEdit(sp,'sust'); }catch(e){}
-    ejerciciosNombres[uid] = sust || (typeof _nomEj==='function'?_nomEj(ej):(ej.nombre||'')) || '';
+    ejerciciosNombres[uid] = _nomConPersona(sust || (typeof _nomEj==='function'?_nomEj(ej):(ej.nombre||'')) || '', bi);
   }); });
   const completa = { planId, sem:_semIdx, dia:_diaIdx, mod:_diaModTab, fecha, at, nombre: ses.nombre || DN[_diaIdx], resultados, tecnicas, ejerciciosNombres, comentario, audio:audioFlag };
 
@@ -9905,6 +9906,10 @@ function _bloqueEfectivoAl(b,bi){
   const act = _bloquePersonaAl[_bpKeyAl(bi)]|0;
   return (act===1) ? Object.assign({}, b.pB) : b;
 }
+// La 2ª persona usa su propio número de bloque (100 + el del bloque): así sus pesos no se mezclan con los de la 1ª.
+function _bloqueNumAl(b,bi){ return (b && b.pB && (_bloquePersonaAl[_bpKeyAl(bi)]|0)===1) ? bi+100 : bi; }
+function _bloquesConPareja(ses){ var o=[]; ((ses&&ses.bloques)||[]).forEach(function(b,bi){ o.push([b,bi]); if(b&&b.pB) o.push([b.pB,bi+100]); }); return o; }
+function _nomConPersona(n,bi){ return (n && bi>=100) ? (String(_nomPersonaAl(1)).split(' ')[0]+': '+n) : n; }
 // Pestañas segmentadas del bloque (solo si el bloque tiene variante de 2ª persona)
 function _parTabsAlumno(b,bi){
   if(!b || !b.pB) return '';
@@ -10013,7 +10018,7 @@ function renderSesion() {
     '</div>'+
     (_hasMov ? '<div id="mov-histbar"><button class="hb" id="mov-undo" title="'+(_LANG==='en'?'Undo':'Deshacer')+'" onclick="_movUndoFn()" disabled>&#8630;</button><button class="hb" id="mov-redo" title="'+(_LANG==='en'?'Redo':'Rehacer')+'" onclick="_movRedoFn()" disabled>&#8631;</button></div>' : '')+
     ses.bloques.map((b,bi) => {
-      const __parTabs = _parTabsAlumno(b,bi);
+      const __parTabs = _parTabsAlumno(b,bi), __num = _bloqueNumAl(b,bi);
       b = _bloqueEfectivoAl(b,bi);
       const __blkHTML = (function(){
       const letra='ABCDEFGHIJ'[bi]||(bi+1);
@@ -10045,13 +10050,13 @@ function renderSesion() {
         const _hasPausaC = (b.ejercicios||[]).some(e => e && e.pausaActiva && e.pausaActiva.activo && Array.isArray(e.pausaActiva.items) && e.pausaActiva.items.length);
         if(!_hasPausaC){
           return '<div class="blk pfill '+((window._sccFaseCls&&window._sccFaseCls[bi])||'')+'" style="margin-bottom:16px;">'+
-            '<div class="blk-body" style="padding:2px 0 0;">'+_circuitPlayerHTML(b,bi,letra,_grupo,_serieLbl,30,_st)+'</div>'+
+            '<div class="blk-body" style="padding:2px 0 0;">'+_circuitPlayerHTML(b,__num,letra,_grupo,_serieLbl,30,_st)+'</div>'+
           '</div>';
         }
       }
       // ── MOVILIDAD: mismas tarjetas de la app pero plegadas + deslizables (solo este tipo) ──
       if(_movEsBloque(b)){
-        const movHTML=(b.ejercicios||[]).map((ej,ei)=> _movCardHTML(ej,'b'+bi+'e'+ei, letra+(ei+1), _grupo, _serieLbl, 60)).join('');
+        const movHTML=(b.ejercicios||[]).map((ej,ei)=> _movCardHTML(ej,'b'+__num+'e'+ei, letra+(ei+1), _grupo, _serieLbl, 60)).join('');
         return '<div class="blk pfill '+((window._sccFaseCls&&window._sccFaseCls[bi])||'')+'" style="margin-bottom:16px;">'+
           '<div class="blk-body" style="padding:2px 0 0;">'+_blockHeaderV2(b)+_sysDescHTML(b)+movHTML+_porqueBloqueHTML(b)+'</div>'+
         '</div>';
@@ -10060,7 +10065,7 @@ function renderSesion() {
       if(_prog) _progEnsureCSS();
       const ejesHTML = (b.ejercicios||[]).map((ej,ei)=>{
         const _defP = (!_combo) ? 60 : ((ei===_nEjB-1) ? 60 : 30);   // simple 1min · combo intermedio 30s · último 1min
-        const _card=_ejCard(ej,'b'+bi+'e'+ei, letra+(ei+1), _grupo, _serieLbl, _defP);
+        const _card=_ejCard(ej,'b'+__num+'e'+ei, letra+(ei+1), _grupo, _serieLbl, _defP);
         const _nr=_st&&_st.reduce[ei];
         const _note=_nr ? '<div style="font-size:11px;font-weight:700;color:#E6C766;background:rgba(214,168,84,.12);border-radius:8px;padding:6px 10px;margin:0 0 7px;">⏱ '+(_LANG==='en'?('Today: '+_nr+' sets (less time)'):('Hoy: hacé '+_nr+' series (menos tiempo)'))+'</div>' : '';
         if(_prog){

@@ -10318,14 +10318,19 @@ function saveAlumnos(data) {
 }
 // ── Lectura/escritura de planificaciones con COMPRESIÓN (ahorra ~90% de espacio) ──
 // Marcador: el primer carácter \u0001 indica "comprimido". Si no está, es texto plano (compatibilidad total con lo ya guardado).
+var _planCache = { raw: null, json: null, ver: null };   // evita descomprimir todo de nuevo si no cambió nada
+// Planes SOLO PARA LEER (no modificar el resultado): una única copia compartida, para recorridos por alumno.
+function _planVer() {
+  try { var raw = localStorage.getItem(DB_PLANIFICACIONES) || ''; if (_planCache.ver && _planCache.verRaw === raw) return _planCache.ver; var v = _planRead(); _planCache.ver = v; _planCache.verRaw = raw; return v; } catch(e) { return []; }
+}
 function _planRead() {
   try {
     var raw = localStorage.getItem(DB_PLANIFICACIONES);
     if (!raw) return [];
     if (raw.charAt(0) === '\u0001') {
       if (!window.LZString) return [];                 // sin librería no podemos descomprimir; el dato sigue intacto en el navegador y en la nube
-      var json = LZString.decompressFromUTF16(raw.slice(1));
-      return json ? JSON.parse(json) : [];
+      if (_planCache.raw !== raw) _planCache = { raw: raw, json: LZString.decompressFromUTF16(raw.slice(1)), ver: null };
+      return _planCache.json ? JSON.parse(_planCache.json) : [];
     }
     return JSON.parse(raw);                              // formato viejo (sin comprimir)
   } catch(e) { return []; }
@@ -10370,6 +10375,19 @@ function _imgPortadaKey(s){ var h=5381,i=s.length; while(i){ h=(h*33)^s.charCode
 // Saca las fotos de portada (base64) del documento del alumno SIN perderlas: cada imagen queda
 // en 'imgs' para guardarse en su propia subcolección, y en el plan se deja una referencia (imagenRef).
 // Así el documento principal queda liviano (nunca supera 1 MB) y NINGUNA foto se borra.
+// Saca de la copia que va a la NUBE la semana 1 repetida (diasData), solo si es idéntica a la de semanasArray.
+// No toca lo guardado en este navegador: se aplica sobre una copia.
+function _sinSemanaRepetida(plans){
+  (plans||[]).forEach(function(p){
+    try{
+      var w=p && p.diasData && Array.isArray(p.semanasArray) && p.semanasArray[0];
+      if(!w) return;
+      var d=w.dias||w.diasData;
+      if(d && JSON.stringify(d)===JSON.stringify(p.diasData)) delete p.diasData;
+    }catch(e){}
+  });
+  return plans;
+}
 function _externalizarPortadas(plans){
   var imgs={};
   var s=function(ses){
@@ -17643,7 +17661,7 @@ function _objPillHTML(objetivo){
 // Próxima sesión del alumno (día >= hoy con bloques en su plan de fuerza)
 function _proximaSesionAlumno(alId){
   try{
-    const planes = (typeof getPlanificaciones==='function'?getPlanificaciones():[]).filter(p=>p && p.alumnoId===alId && (p.tipoPlan==='fuerza'||!p.tipoPlan));
+    const planes = _planVer().filter(p=>p && p.alumnoId===alId && (p.tipoPlan==='fuerza'||!p.tipoPlan));
     if(!planes.length) return null;
     const hoy = new Date(); hoy.setHours(0,0,0,0);
     let best = null;
@@ -17672,7 +17690,7 @@ const _AG_L1={0:'Dom',1:'Lun',2:'Mar',3:'Mié',4:'Jue',5:'Vie',6:'Sáb'};
 function _agAutoDias(alId){
   const set=new Set();
   try{
-    let planes=(typeof getPlanificaciones==='function'?getPlanificaciones():[]).filter(p=>p&&p.alumnoId===alId&&(p.tipoPlan==='fuerza'||!p.tipoPlan));
+    let planes=_planVer().filter(p=>p&&p.alumnoId===alId&&(p.tipoPlan==='fuerza'||!p.tipoPlan));
     if(!planes.length) return set;
     // Un solo plan (el real): el activo; si no hay, el más reciente. Así no se mezclan planes viejos.
     let plan = planes.find(p=>p && p.activo);
@@ -19226,7 +19244,7 @@ function _regExData(comp, mes){
       const mm=k.match(/^\d+_\d+_b(\d+)e(\d+)_efec_(\d+)$/); if(!mm) return;
       const bi=+mm[1], ei=+mm[2]; const v=c.resultados[k]||{};
       const peso=_regNumPeso(v.peso); const reps=v.reps||'';
-      const letra='ABCDEFGHIJ'[bi]||(bi+1); const uid='b'+bi+'e'+ei; let badge=letra+(ei+1); let nombre='', mus='';
+      const letra='ABCDEFGHIJ'[bi%100]||(bi%100+1); const uid='b'+bi+'e'+ei; let badge=letra+(ei+1); let nombre='', mus='';
       if(c.ejerciciosNombres && c.ejerciciosNombres[uid]) nombre=c.ejerciciosNombres[uid];   // nombre guardado al terminar (fiable aunque el plan cambie)
       if(ses && ses.bloques && ses.bloques[bi] && ses.bloques[bi].ejercicios && ses.bloques[bi].ejercicios[ei]){
         const ej=ses.bloques[bi].ejercicios[ei]; if(!nombre) nombre=ej.nombre||'';
@@ -30176,8 +30194,11 @@ async function forzarSyncFirebase() {
       if (!planes || !planes.length) return planes;
       const lib = (typeof getEjerciciosCompletos === 'function') ? getEjerciciosCompletos() : [];
 
+      const _libMapa = Object.create(null);   // búsqueda directa por nombre (antes recorría toda la biblioteca por cada ejercicio)
+      lib.forEach(e => { const k = e && e.nombre && e.nombre.toLowerCase(); if (k && !_libMapa[k]) _libMapa[k] = e; });
+
       const enrichEj = ej => {
-        const libEj = lib.find(e => e.nombre && e.nombre.toLowerCase() === (ej.nombre||'').toLowerCase()) || {};
+        const libEj = _libMapa[(ej.nombre||'').toLowerCase()] || {};
         // Completar video desde la biblioteca si falta
         const video = ej.video || libEj.video || '';
         // Nombre en inglés (para el portal del alumno en modo English)
@@ -30260,7 +30281,7 @@ async function forzarSyncFirebase() {
         // Las fotos de portada (base64) se mueven a la subcolección 'portadas' (no se borran):
         // el doc queda liviano, no supera 1 MB y no falla ninguna escritura (incluidos sus pesos).
         var _imgsAl={};
-        try{ planesAlumno = JSON.parse(JSON.stringify(planesAlumno)); _imgsAl=_externalizarPortadas(planesAlumno); }catch(_e){}
+        try{ planesAlumno = JSON.parse(JSON.stringify(planesAlumno)); _imgsAl=_externalizarPortadas(planesAlumno); _sinSemanaRepetida(planesAlumno); }catch(_e){}
         // merge:true → preserva los campos escritos por el alumno
         // (antroAlumno, antroUnlock, actividad, feedbackHistorial)
         await window._db.collection('alumnos').doc(al.id).set({
@@ -30309,19 +30330,28 @@ async function publicarPortalAlumno(alumnoId){
     // Las fotos de portada (base64) se mueven a la subcolección 'portadas' (no se borran):
     // el documento del alumno queda liviano, nunca supera 1 MB y ninguna escritura (ni sus pesos) falla.
     var _imgs={};
-    try{ planesAlumno=JSON.parse(JSON.stringify(planesAlumno)); _imgs=_externalizarPortadas(planesAlumno); }catch(e){}
+    try{ planesAlumno=JSON.parse(JSON.stringify(planesAlumno)); _imgs=_externalizarPortadas(planesAlumno); _sinSemanaRepetida(planesAlumno); }catch(e){}
     try{ if(typeof _syncStatusIcon==='function') _syncStatusIcon('⏳','Actualizando app del alumno...'); }catch(e){}
-    await window._db.collection('alumnos').doc(alumnoId).set({
+    var _payload = {
       perfil:          al,
       planificaciones: planesAlumno,
       antropometria:   antropometria.filter(r=>r && r.alumnoId===alumnoId),
       updatedAt:       new Date().toISOString(),
       accessUntil:     al.accessUntil||'',
       macrociclo:      al.macrociclo||null
-    }, { merge:true });
+    };
+    // Peso del documento (Firestore corta en 1.048.576 bytes). Si se pasa, la app NO recibe los cambios.
+    var _sz=0; try{ _sz=new Blob([JSON.stringify(_payload)]).size; }catch(e){ try{ _sz=JSON.stringify(_payload).length; }catch(_e){} }
+    if(_sz>1000000 && typeof toast==='function'){ toast('⚠ El plan pesa '+Math.round(_sz/1024)+' KB y supera el límite de 1 MB de la app. Avisame para dividirlo.','error'); }
+    await window._db.collection('alumnos').doc(alumnoId).set(_payload, { merge:true });
     try{ await _subirPortadas(alumnoId, _imgs); }catch(e){}
     try{ if(typeof _syncStatusIcon==='function') _syncStatusIcon('✓','App del alumno actualizada'); }catch(e){}
-  }catch(err){ console.warn('publicarPortalAlumno:', err); try{ if(typeof _autoSyncFirebase==='function') _autoSyncFirebase(); }catch(e){} }
+  }catch(err){
+    var _szE=0; try{ _szE=new Blob([JSON.stringify({perfil:al,planificaciones:planesAlumno})]).size; }catch(e){}
+    console.warn('publicarPortalAlumno:', err, 'size≈', _szE);
+    try{ if(typeof toast==='function') toast('No se pudo actualizar la app del alumno ('+Math.round(_szE/1024)+' KB): '+((err&&err.message)||err),'error'); }catch(e){}
+    try{ if(typeof _autoSyncFirebase==='function') _autoSyncFirebase(); }catch(e){}
+  }
 }
 
 let _syncTimer = null;
