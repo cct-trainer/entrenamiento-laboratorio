@@ -623,7 +623,7 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 .serie-row.int-1 .s-num.med,html.light .serie-row.int-1 .s-num.med{color:#16365c;background:linear-gradient(90deg,#a9d4f7 50%,#fff 50%)}
 .int-al{font-size:9.5px;font-weight:800;line-height:1.1;margin-top:1px}
 .int-tr>td{padding:0;border:0;text-align:left}.int{margin-top:-6px;background:#e6f1fc;border-radius:0 0 11px 11px;border:2px solid #2d5c90;border-top:0;border-bottom-width:4px;color:#20242c;overflow:hidden}
-.int-h{padding:7px 12px 8px;background:linear-gradient(180deg,#3A6EA5,#2d5c90);color:#fff}.int-h b{font-size:15px;font-weight:900;margin-right:8px}.int-h small{font-size:12px;font-weight:600}
+.int-h{padding:14px 14px 16px;background:linear-gradient(180deg,#3A6EA5,#2d5c90);color:#fff}.int-h::before{content:"";display:block;height:1.5px;border-radius:2px;background:rgba(255,255,255,.5);margin:-14px -6px 13px}.int-h b{display:block;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.2px}.int-h small{display:block;font-size:13px;font-weight:600;line-height:1.35;margin-top:4px}
 .int-b{padding:2px 8px 4px}.int-u{margin:8px 4px 0;font-size:12.5px;line-height:1.5;color:#3f4b61}
 .int-p{display:grid;grid-template-columns:40px minmax(0,1fr) 62px 62px;gap:6px;align-items:center;background:#fff;border:1.5px solid #d5e4f3;border-radius:12px;padding:9px 7px 9px 6px}
 .int-p.ac{border-color:#5b9bd8}.int-p.ok,.s-done+.int-tr .int-p{background:#dbe9f7;border-color:#3A6EA5}
@@ -638,10 +638,10 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 .osc .int{background:#10203a;color:#eef1f5}.osc .int-p{background:#0c1018;border-color:#24344f}.osc .int-p.ac{border-color:#5b9bd8}.osc .int-p.ok,.s-done+.int-tr.osc .int-p{background:#1a3150;border-color:#3A6EA5}.osc .int-u,.osc .int-t small,.osc .int-v small{color:#b4c0d3}.osc .int-f{background:#0c1018;color:#d5e2f3}.osc details{border-color:#24344f!important}.osc summary{color:#a9d4f7}.osc details p,.osc details ol{color:#d0d8e6}.osc .int-pa span{background:#0c1018;color:#a9d4f7}.osc .int-t a,.osc .int-v .tmr{color:#8cc3f2}
 @media(max-width:359px){.int-p{grid-template-columns:36px minmax(0,1fr) 52px 50px;gap:4px}}
 
-/* esfuerzo de cada paso */
-.int-es{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:999px;background:var(--e);color:var(--et,#fff);font-size:11.5px;font-weight:800;line-height:1.25;white-space:nowrap}
-.int-u .int-es{margin:5px 0 7px}.int-t .int-es{padding:3px 8px;font-size:11px}
-.int-p.esf{border-color:var(--e);border-left-width:6px}.int-p.esf .int-k i{background:var(--e)!important;border-color:var(--e)!important;color:var(--et,#fff)!important}
+/* esfuerzo de cada paso: la misma barra del RPE de cardio */
+.int-rp{display:inline-block;font-size:12.5px;font-weight:700;color:#33445c;margin-top:4px}.int-rp b{display:inline!important;font-size:15px!important;font-weight:900;color:#20242c;margin-right:3px}.osc .int-rp{color:#d5e2f3}.osc .int-rp b{color:#fff}
+.int-bar{grid-column:1/-1;padding:3px 4px 1px;display:flex;align-items:center;gap:10px}.int-bar i{flex:1;height:12px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#eab308 50%,#ef4444);position:relative;overflow:hidden}.int-bar u{position:absolute;top:0;bottom:0;right:0;background:rgba(255,255,255,.76)}.osc .int-bar u{background:rgba(12,16,24,.78)}.int-bar .int-rp{margin:0;min-width:106px}.int-u .int-bar{background:#fff;border-radius:10px;padding:8px 11px;margin:7px -2px 6px}.osc .int-u .int-bar{background:#0c1018}
+.b-v .int-p{margin-left:22px;position:relative;grid-template-columns:36px minmax(0,1fr) 56px 56px}.b-v .int-p>.int-rp{grid-column:2/-1;margin:-3px 0 2px}.b-v .int-p::before,.b-v .int-pa::before{content:"";position:absolute;left:-21.5px;top:-1.5px;bottom:-1.5px;width:12px;height:auto;background:var(--e);margin:0}.b-v .int-pa{position:relative;margin-left:22px;padding-left:0}.b-v .int-pa::before,.b-v .int-pa.cero::before{left:-20px;top:0;bottom:0;background:linear-gradient(180deg,var(--e0),var(--e))}.b-v .int-u>div{padding-left:18px}.b-v .int-u+.int-pa::before{border-radius:999px 999px 0 0;top:-24px}.b-v .int-p:has(+.int-f)::before{border-radius:0 0 999px 999px}
 /*<INTENSIDAD*/</style>
 <script>/*INTENSIDAD>*/// ── SERIES DE INTENSIDAD · biblioteca compartida (Coach y App) ──
 // n nombre · r resumen · ob objetivo · fu fundamento · ej ejecución · fi cuándo terminar · av atención
@@ -697,15 +697,16 @@ function _intenOn(ej){ return !!(ej && ej.inten && _INTEN_TXT.es[ej.inten.sis] &
 function _intenFr(x){ x=String(x==null?'':x); if(_LANG!=='en') return x; if(_INTEN_FR[x]) return _INTEN_FR[x]; const m=x.match(/^(.*?) (\d+)$/); return (m&&_INTEN_FR[m[1]])?_INTEN_FR[m[1]]+' '+m[2]:x; }
 // Esfuerzo de cada paso, de 1 a 10 (10 = no sale ninguna más). Sale de las repeticiones en reserva que pide el sistema: [primer paso, último paso]
 const _INTEN_ESF={drop:[9,10],rp:[9,10],myo:[8.5,10],clu:[7,8.5],top:[8.5,8],par:[9.5,10],fo:[10,10],ne:[9,9],iso:[9.5,10],su:[8.5,9],pre:[8.5,9.5],me:[9,10],le:[8.5,8.5],ola:[7.5,8.5],pau:[8.5,8.5],hp:[8.5,8.5],con:[7.5,6],exp:[5,5],den:[6,8]};
-const _INTEN_ESCALAS={
-  azul:[[6,'#a9d4f7','#0e2440'],[7,'#7db9ea','#0e2440'],[8,'#5b9bd8','#0e2440'],[8.5,'#3A6EA5'],[9,'#2d5c90'],[9.5,'#1d4474'],[10,'#0f2a4d']],
-  violeta:[[6,'#a9d4f7','#0e2440'],[7,'#6fabdf','#0e2440'],[8,'#3A6EA5'],[8.5,'#3f58ad'],[9,'#4f47b3'],[9.5,'#7b35b0'],[10,'#ad1f74']],
-  termo:[[6,'#3b8f5a'],[7,'#7d9a26'],[8,'#e2b11c','#2a2004'],[8.5,'#e2951c','#2a1a04'],[9,'#d96a1a'],[9.5,'#c9441f'],[10,'#a81c2c']]};
-let _INTEN_ESCALA='';
+// Misma barra que el RPE de cardio (verde → amarillo → rojo). _INTEN_BARRA: '' apagada · 'h' acostada en cada paso · 'v' vertical, uniendo los pasos
+let _INTEN_BARRA='h';
+const _INTEN_RPE={es:{5:'Moderado',6:'Algo duro',7:'Duro',8:'Muy duro',9:'Durísimo',10:'Máximo'},en:{5:'Moderate',6:'Somewhat hard',7:'Hard',8:'Very hard',9:'Really hard',10:'Max'}};
 function _intenEsf(sis,i,n){
-  const R=_INTEN_ESF[sis], E=_INTEN_ESCALAS[_INTEN_ESCALA]; if(!R||!E) return null;
-  const v=Math.round((R[0]+(n>1?(R[1]-R[0])*i/(n-1):0))*2)/2, c=E.find(function(x){return v<=x[0];})||E[E.length-1];
-  return {st:'--e:'+c[1]+';--et:'+(c[2]||'#fff'), tx:'<span class="int-es" style="--e:'+c[1]+';--et:'+(c[2]||'#fff')+'">'+(_LANG==='en'?'Effort '+v:'Esfuerzo '+String(v).replace('.',','))+(i?'':(_LANG==='en'?' of 10':' de 10'))+'</span>'};
+  const R=_INTEN_ESF[sis]; if(!R||!_INTEN_BARRA) return null; const en=_LANG==='en';
+  const v=Math.round((R[0]+(n>1?(R[1]-R[0])*i/(n-1):0))*2)/2, pc=(v-1)/9*100;
+  const m=function(a,b,k){ return 'rgb('+a.map(function(x,q){return Math.round(x+(b[q]-x)*k);}).join(',')+')'; };
+  const col=pc<50?m([34,197,94],[234,179,8],pc/50):m([234,179,8],[239,68,68],(pc-50)/50);
+  const tx='<span class="int-rp"><b>'+(en?v:String(v).replace('.',','))+'/10</b> '+_INTEN_RPE[en?'en':'es'][Math.floor(v)]+'</span>';
+  return {c:col, tx:_INTEN_BARRA==='h'?'<div class="int-bar"><i><u style="left:'+pc+'%"></u></i>'+tx+'</div>':tx};
 }
 function _intenHTML(sp){
   const c=_intenCtx[sp]; if(!c) return '';
@@ -718,22 +719,22 @@ function _intenHTML(sp){
   let filas='';
   P.forEach(function(p,i){
     if(!i) return;   // el paso 1 es la fila de la serie
-    if(i){ const pa=parseInt(p.pa)||0; filas+='<div class="int-pa'+(pa?'':' cero')+'"><span>'+(pa?((p.pt?_intenFr(p.pt):(en?'Rest':'Descansá'))+' <b>'+_fmtPausa(pa)+'</b>'):esc(_intenFr(p.pt||'Sin pausa')))+'</span></div>'; }
+    if(i){ const pa=parseInt(p.pa)||0; const e0=_intenEsf(I.sis,i-1,P.length), e1=_intenEsf(I.sis,i,P.length); filas+='<div class="int-pa'+(pa?'':' cero')+'"'+(e1?' style="--e0:'+e0.c+';--e:'+e1.c+'"':'')+'><span>'+(pa?((p.pt?_intenFr(p.pt):(en?'Rest':'Descansá'))+' <b>'+_fmtPausa(pa)+'</b>'):esc(_intenFr(p.pt||'Sin pausa')))+'</span></div>'; }
     const seg=_segDe(p.r), tid=sp+'_i'+i, num=/^[\d.,\s]+$/.test(String(p.w||''))||!p.w;
     const lib=(i&&typeof _bibFind==='function')?_bibFind(p.t):null, yt=(lib&&lib.video)?_ytId(lib.video):'';
     const nom=(lib&&en&&lib.nombreIngles)?lib.nombreIngles:_intenFr(p.t);
     const ef=_intenEsf(I.sis,i,P.length);
-    filas+='<div class="int-p'+(ef?' esf':'')+(i<paso?' ok':(i===paso?' ac':''))+'"'+(ef?' style="'+ef.st+'"':'')+'>'
-      +'<button type="button" class="int-k" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')" aria-label="'+(en?'Step':'Paso')+' '+(i+1)+'"><i>'+(ef&&i<paso?'✓':(i+1))+'</i></button>'
-      +'<div class="int-t" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')"><b>'+esc(nom)+'</b><small>'+esc(_intenFr(p.d))+'</small>'+(ef?ef.tx:'')+(yt?'<a onclick="event.stopPropagation();_playPausa(\''+yt+'\')">'+(en?'Watch video':'Ver video')+'</a>':'')+'</div>'
+    filas+='<div class="int-p'+(ef?' esf':'')+(i<paso?' ok':(i===paso?' ac':''))+'"'+(ef?' style="--e:'+ef.c+'"':'')+'>'
+      +'<button type="button" class="int-k" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')" aria-label="'+(en?'Step':'Paso')+' '+(i+1)+'"><i>'+(i+1)+'</i></button>'
+      +'<div class="int-t" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')"><b>'+esc(nom)+'</b><small>'+esc(_intenFr(p.d))+'</small>'+(yt?'<a onclick="event.stopPropagation();_playPausa(\''+yt+'\')">'+(en?'Watch video':'Ver video')+'</a>':'')+'</div>'
       +'<div class="int-v">'+(seg?'<span class="tmr" id="tmr_'+tid+'" data-total="'+seg+'" onclick="event.stopPropagation();_tmrTap(\''+tid+'\')">'+esc(p.r)+'</span><small>'+(en?'time':'tiempo')+'</small>':inp(i,'r',p.r)+'<small>'+(uni?(en?'reps/side':'reps c/lado'):'reps')+'</small>')+'</div>'
-      +'<div class="int-v">'+(num?inp(i,'w',p.w)+'<small>'+U+(cu&&(i===0||!lib)?' c/u':'')+'</small>':'<em>'+esc(p.w)+'</em>')+'</div></div>';
+      +'<div class="int-v">'+(num?inp(i,'w',p.w)+'<small>'+U+(cu&&(i===0||!lib)?' c/u':'')+'</small>':'<em>'+esc(p.w)+'</em>')+'</div>'+(ef?ef.tx:'')+'</div>';
   });
   const det=function(t,x,ab){ return '<details'+(ab?' open':'')+' onclick="event.stopPropagation()"><summary>'+t+'</summary>'+x+'</details>'; };
   const fin=done?('<b>'+(en?'Set complete.':'Serie completa.')+'</b> '+(en?'Now rest':'Ahora descansá')+' '+_fmtPausa(I.desc||120)+'.'):('<b>'+(en?'When to stop:':'Cuándo terminar:')+'</b> '+T.fi);
   const p1=esc(_intenFr(P[0].t))+(P[0].d?': '+esc(_intenFr(P[0].d)).replace(/^./,function(x){return x.toLowerCase();}):'');
   return '<div class="int-h"><b>'+T.n+'</b><small>'+T.r+'</small></div>'
-    +'<div class="int-b"><p class="int-u">'+(P.length>1?(en?'Tap <b>'+c.let+c.num+'</b> when you finish the first part and keep going below.':'Tocá <b>'+c.let+c.num+'</b> al terminar la primera parte y seguí con lo de abajo.'):(en?'Tap <b>'+c.let+c.num+'</b> when you finish.':'Tocá <b>'+c.let+c.num+'</b> cuando la terminás.'))+'<br><b>'+p1+'</b>'+(function(e){return e?'<br>'+e.tx:'';})(_intenEsf(I.sis,0,P.length))+'</p>'
+    +'<div class="int-b'+(_INTEN_BARRA?' b-'+_INTEN_BARRA:'')+'"><div class="int-u">'+(P.length>1?(en?'Tap <b>'+c.let+c.num+'</b> when you finish the first part and keep going below.':'Tocá <b>'+c.let+c.num+'</b> al terminar la primera parte y seguí con lo de abajo.'):(en?'Tap <b>'+c.let+c.num+'</b> when you finish.':'Tocá <b>'+c.let+c.num+'</b> cuando la terminás.'))+'<br><b>'+p1+'</b>'+(function(e){return e?'<div>'+e.tx+'</div>':'';})(_intenEsf(I.sis,0,P.length))+'</div>'
     +filas+'<p class="int-f">'+fin+'</p>'+(T.av?'<p class="int-f"><b>'+(en?'Important:':'Atención:')+'</b> '+T.av+'</p>':'')+(I.nota?'<p class="int-f"><b>'+(en?'Christian says:':'Christian te dice:')+'</b> '+esc(I.nota)+'</p>':'')
     +det(en?'How to do it and why':'Cómo se hace y para qué sirve','<ol>'+T.ej.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol><p>'+(I.obj?'<b>'+_intenFr(I.obj)+'.</b> ':'')+T.ob+'</p><p>'+T.fu+'</p>')+'</div>';
 }
@@ -1348,8 +1349,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261224093838 por un timestamp en cada deploy
-const _APP_VERSION = '20261224093838';
+// deploy.bat reemplaza 20261224095952 por un timestamp en cada deploy
+const _APP_VERSION = '20261224095952';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
