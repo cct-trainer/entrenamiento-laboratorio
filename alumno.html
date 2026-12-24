@@ -614,8 +614,123 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 .par-tabs .par-pill{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);border-radius:10px;background:linear-gradient(135deg,#3A6EA5,#2b547f);box-shadow:0 6px 16px -7px rgba(58,110,165,.9);transition:left .25s cubic-bezier(.4,0,.2,1);}
 .par-tabs .par-st{position:relative;z-index:2;flex:1;text-align:center;padding:9px 6px;font-size:12.5px;font-weight:800;letter-spacing:.3px;color:var(--muted,#8aa0b6);cursor:pointer;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .par-tabs .par-st.on{color:#fff;}
-</style>
-</head>
+</style><style>/*INTENSIDAD>*//* ── Series de intensidad: mismos colores de la app, otro diseño ── */
+.serie-row.int{margin:14px 0 0;border-radius:12px;overflow:hidden;background:#fff;color:#20242c;box-shadow:0 6px 16px rgba(0,0,0,.30);cursor:default}
+.int-h{display:flex;align-items:center;gap:11px;padding:12px 13px;background:linear-gradient(110deg,#a9d4f7 0%,#6fabdf 42%,#3A6EA5 100%);color:#0e2440}
+.int-h>div{flex:1;min-width:0}.int-h small{display:block;font-size:11.5px;font-weight:700;line-height:1.2}.int-h b{display:block;font-size:19px;font-weight:900;line-height:1.15}.int-h .s-num{cursor:pointer;background:#fff;border-color:#fff;color:#24507f;flex-shrink:0}.int-h .s-num.on{background:#1f4f80;border-color:#1f4f80;color:#fff}.int-h .s-del{color:#eaf4fd;flex-shrink:0}
+.int-b{padding:4px 11px 6px}.int-u{margin:9px 2px 11px;font-size:13px;line-height:1.45;color:#4b566b}
+.int-p{display:grid;grid-template-columns:40px minmax(0,1fr) 62px 62px;gap:6px;align-items:center;background:#f5f7fa;border:1.5px solid #e4e9f0;border-radius:12px;padding:9px 7px 9px 6px}
+.int-p.ac{border-color:#5b9bd8;background:#eef6fe}.int-p.ok,.int.s-done .int-p{background:#e9f1f9;border-color:#3A6EA5}
+.int-k{width:40px;height:44px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer}.int-k i{font-style:normal;width:32px;height:32px;border-radius:50%;border:2px solid #7db3e4;background:#fff;color:#2b5f94;font-weight:900;font-size:15px;display:grid;place-items:center}.int-p.ac .int-k i{border-color:#3A6EA5}.int-p.ok .int-k i,.int.s-done .int-k i{background:#3A6EA5;border-color:#3A6EA5;color:#fff}
+.int-t{cursor:pointer}.int-t b{display:block;font-size:14px;font-weight:800;line-height:1.2}.int-t small{display:block;font-size:12px;color:#5b6678;line-height:1.3;margin-top:1px}.int-t a{display:inline-block;color:#2f6aa8;font-size:12.5px;font-weight:800;text-decoration:underline;padding:5px 0 2px}
+.int-v{text-align:center}.int-v input,.int-v .tmr,.int-v em{line-height:1.2;display:block;width:100%;background:transparent;border:0;outline:none;color:inherit;text-align:center;font-weight:800;font-size:16px;font-family:inherit;padding:3px 0;font-style:normal}.int-v em{font-size:12.5px}.int-v .tmr{color:#2f6aa8;cursor:pointer}.int-v small{display:block;font-size:11px;font-weight:700;color:#5b6678;line-height:1.1}
+.int-pa{padding:0 0 0 19px;height:34px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:#2f6aa8}.int-pa::before{content:"";width:3px;height:100%;background:repeating-linear-gradient(180deg,#7db3e4 0 5px,transparent 5px 9px);margin-right:13px}.int-pa.cero::before{background:#7db3e4}.int-pa span{background:#e5f1fc;border-radius:999px;padding:4px 12px}
+.int-f{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#eef6fe;font-size:13px;line-height:1.45;color:#33445c}.int-f+details{margin-top:8px}
+.int details{border-top:1px solid #e4e9f0}.int summary{cursor:pointer;padding:12px 2px;font-size:13.5px;font-weight:800;color:#24507f}.int details p,.int details ol{margin:0 2px 12px;font-size:13.5px;line-height:1.5;color:#33445c}.int details ol{padding-left:20px}.int details li{margin-bottom:5px}
+.serie-row.int.s-omitida .int-p{opacity:.45;text-decoration:line-through}
+/* tema claro de la app: las tablas van oscuras */
+.serie-row.int.osc{background:#050506;color:#eef1f5}.int.osc .int-p{background:#0c1018;border-color:#1c222e}.int.osc .int-p.ac{background:#10203a;border-color:#5b9bd8}.int.osc .int-p.ok,.int.osc.s-done .int-p{background:#122238;border-color:#3A6EA5}.int.osc .int-u,.int.osc .int-t small,.int.osc .int-v small{color:#a9b4c8}.int.osc .int-f{background:#10203a;color:#d5e2f3}.int.osc details{border-color:#1c222e}.int.osc summary{color:#a9d4f7}.int.osc details p,.int.osc details ol{color:#d0d8e6}.int.osc .int-pa span{background:#10203a;color:#a9d4f7}.int.osc .int-t a,.int.osc .int-v .tmr{color:#8cc3f2}
+@media(max-width:359px){.int-p{grid-template-columns:36px minmax(0,1fr) 52px 50px;gap:4px}}
+/*<INTENSIDAD*/</style>
+<script>/*INTENSIDAD>*/// ── SERIES DE INTENSIDAD · biblioteca compartida (Coach y App) ──
+// n nombre · r resumen · ob objetivo · fu fundamento · ej ejecución · fi cuándo terminar · av atención
+const _INTEN_TXT = {
+es:{
+drop:{n:'Drop set',r:'Bajás el peso y seguís sin descansar',ob:'Sumar más trabajo al músculo en poco tiempo.',fu:'Cuando ya no podés con ese peso, el músculo todavía puede con uno más liviano. Al bajar la carga seguís sumando repeticiones exigentes sin hacer otra serie completa.',ej:['Dejá preparados los pesos más livianos antes de empezar.','Hacé la primera parte hasta que te quede 0 o 1 repetición.','Bajá el peso y seguí enseguida, sin descansar.','Repetí hasta terminar todos los pasos.'],fi:'Si perdés la técnica, terminá ahí.'},
+rp:{n:'Rest-pause',r:'Mismo peso con micro-pausas',ob:'Hacer más repeticiones con un peso exigente.',fu:'Una pausa muy corta alcanza para recuperar parte de la fuerza. Así sumás repeticiones difíciles sin bajar la carga.',ej:['Hacé la primera parte hasta que te quede 0 o 1 repetición.','Apoyá el peso y descansá los segundos indicados.','Volvé a levantar el mismo peso.','Repetí hasta terminar.'],fi:'Terminá si no llegás al mínimo de repeticiones.'},
+myo:{n:'Myo-reps',r:'Una serie larga y varias mini-series',ob:'Mucho estímulo para el músculo en poco tiempo.',fu:'La primera serie deja al músculo cerca del límite. Como las pausas son muy cortas, cada mini-serie arranca ya exigente.',ej:['Hacé la serie de activación, dejando 1 o 2 repeticiones sin hacer.','Descansá los segundos indicados, sin soltar la concentración.','Hacé una mini-serie con el mismo peso.','Repetí pausa y mini-serie hasta completar.'],fi:'Terminá cuando no llegues a 3 repeticiones en una mini-serie.'},
+clu:{n:'Cluster',r:'Una serie partida en bloques cortos',ob:'Mover el peso con buena velocidad y técnica en todas las repeticiones.',fu:'Las pausas cortas dentro de la serie bajan la fatiga. Así todas las repeticiones salen rápidas y prolijas, algo que de corrido no podrías sostener.',ej:['Hacé las repeticiones del bloque, rápidas y prolijas.','Apoyá el peso y descansá los segundos indicados.','Seguí con el próximo bloque, con el mismo peso.'],fi:'Si el peso se pone lento, terminá ahí.'},
+top:{n:'Top set + series de descarga',r:'Una serie pesada y después más liviano',ob:'Trabajar la fuerza y después sumar volumen.',fu:'Hacés lo más pesado cuando estás descansado. Después, con menos peso, completás el trabajo del músculo con buena técnica.',ej:['Hacé la serie pesada, dejando 1 o 2 repeticiones sin hacer.','Descansá los minutos completos.','Bajá el peso y hacé las series de descarga.'],fi:'Si no llegás al mínimo en las de descarga, bajá un poco más.'},
+par:{n:'Parciales al final',r:'Medio recorrido cuando no salen más completas',ob:'Seguir trabajando el músculo cuando ya no salen completas.',fu:'Al cansarte se pierde primero una parte del recorrido. En la zona donde el músculo está estirado todavía podés seguir.',ej:['Hacé todas las repeticiones completas que puedas.','Sin soltar el peso, seguí con medio recorrido en la zona donde el músculo se estira.','Movimiento corto y controlado, sin rebotar.'],fi:'Terminá si empezás a balancearte.'},
+fo:{n:'Repeticiones forzadas',r:'Un compañero te ayuda con las últimas',ob:'Pasar un poco el límite con ayuda.',fu:'Con una ayuda mínima completás 1 a 3 repeticiones que solo no saldrían. Cansa mucho, por eso se usa poco.',ej:['Hacé la serie hasta que no salga otra.','Tu compañero ayuda lo justo para que el peso siga subiendo.','Bajá vos solo, controlando.'],fi:'Máximo 3 con ayuda.',av:'Hacela solo si tenés un ayudante.'},
+ne:{n:'Negativas',r:'Bajás lento un peso que cuesta subir',ob:'Ganar fuerza en la bajada.',fu:'Bajando podés controlar más peso del que subís. Aprovechar esa parte da un estímulo fuerte con pocas repeticiones.',ej:['Subí el peso con ayuda.','Bajalo vos, contando de 4 a 5 segundos.','Volvé a subir con ayuda y repetí.'],fi:'Cuando no puedas frenar la bajada, terminá.',av:'Hacela solo si tenés un ayudante.'},
+iso:{n:'Isométrico al final',r:'Terminás aguantando la posición',ob:'Exprimir el músculo sin mover el peso.',fu:'Cuando ya no salen repeticiones, todavía podés sostener. Suma tensión y mejora el control.',ej:['Hacé las repeticiones indicadas.','En la última, quedate quieto en la posición más difícil.','Aguantá el tiempo indicado, respirando.'],fi:'Terminá cuando se te mueva la posición.'},
+su:{n:'Superserie',r:'Dos ejercicios seguidos',ob:'Hacer más trabajo en menos tiempo.',fu:'Pasás de un ejercicio al otro sin parar. Ahorrás tiempo y subís la exigencia de la sesión.',ej:['Dejá los dos lugares preparados.','Hacé el primer ejercicio.','Pasá al segundo sin descansar.','Recién ahí descansás.'],fi:'Si el segundo sale desprolijo, bajale el peso.'},
+pre:{n:'Pre-agotamiento',r:'Primero aislado, después compuesto',ob:'Que el músculo elegido trabaje más en el ejercicio grande.',fu:'Lo cansás primero con un ejercicio que lo aísla. Así se siente más en el siguiente. Vas a mover menos peso, y es normal.',ej:['Hacé el ejercicio aislado, dejando 1 repetición.','Pasá enseguida al ejercicio grande.','Usá menos peso que el habitual.'],fi:'Si perdés la técnica en el segundo, terminá.'},
+me:{n:'Serie mecánica',r:'Mismo peso, variante cada vez más fácil',ob:'Alargar la serie sin cambiar el peso.',fu:'Al cambiar el agarre o el ángulo quedás en una posición más fuerte, y podés seguir con la misma carga.',ej:['Empezá por la variante más difícil.','Cuando no salga otra, cambiá a la siguiente.','Seguí sin descansar.'],fi:'Terminá al completar las variantes.'},
+le:{n:'Bajada lenta',r:'Controlás la bajada en cada repetición',ob:'Más control y más tensión en cada repetición.',fu:'Frenar la bajada te obliga a usar el músculo y no el envión. Con menos peso alcanza para que sea exigente.',ej:['Subí normal, en 1 segundo.','Bajá contando 4 segundos.','Sin rebotar abajo, volvé a subir.'],fi:'Terminá cuando no puedas frenar la bajada.'},
+ola:{n:'Olas de carga',r:'El peso sube en cada escalón',ob:'Llegar a pesos altos con buena preparación.',fu:'Cada escalón te prepara para el siguiente. Practicás con cargas altas sin agotarte.',ej:['Empezá por el escalón más liviano.','Descansá los minutos indicados.','Subí el peso y bajá las repeticiones.'],fi:'Nunca llegues al límite en ningún escalón.'},
+pau:{n:'Pausa en el punto difícil',r:'Frenás donde más cuesta',ob:'Ganar fuerza donde se te traba el movimiento.',fu:'Al frenar perdés el envión y salís solo con fuerza. Se mejora sobre todo en esa posición.',ej:['Bajá controlado hasta el punto indicado.','Frená 2 o 3 segundos sin aflojar.','Subí con toda la intención.'],fi:'Si aflojás en la pausa, terminá.'},
+hp:{n:'Parciales pesadas',r:'Más peso en el tramo fuerte',ob:'Acostumbrarte a cargas altas en la parte más fuerte.',fu:'En una parte del recorrido sos más fuerte. Trabajarla con más peso mejora sobre todo esa zona.',ej:['Usá topes o soportes de seguridad.','Hacé solo el tramo que te indicó Christian.','Controlá cada repetición, sin rebote.'],fi:'Si se pierde la postura, terminá.',av:'Usá topes de seguridad.'},
+con:{n:'Contraste',r:'Pesado y después explosivo',ob:'Ser más rápido y explosivo.',fu:'Después de un esfuerzo pesado, algunas personas se mueven con más velocidad. Por eso se combina con un gesto explosivo.',ej:['Hacé las repeticiones pesadas, sin llegar al límite.','Descansá lo indicado.','Hacé el gesto explosivo a máxima velocidad.'],fi:'Si perdés velocidad, terminá.'},
+exp:{n:'Serie explosiva',r:'Liviano y a toda velocidad',ob:'Mover el peso lo más rápido posible.',fu:'La potencia se entrena con velocidad. Pocas repeticiones y lejos del cansancio.',ej:['Subí lo más rápido que puedas, sin perder la técnica.','Bajá controlado.','Cada repetición tiene que ser igual de rápida.'],fi:'Apenas te pongas lento, terminá.'},
+den:{n:'Serie por minuto',r:'Un bloque al empezar cada minuto',ob:'Hacer mucho trabajo con un ritmo marcado.',fu:'El reloj ordena el esfuerzo: si terminás rápido, descansás más. Es fácil de medir y de mejorar.',ej:['Arrancá el reloj.','Hacé las repeticiones al empezar cada minuto.','Descansá lo que quede hasta el próximo.'],fi:'Terminá si no llegás a completar el minuto.'}
+},
+en:{
+drop:{n:'Drop set',r:'Lower the weight and keep going without rest',ob:'Add more work for the muscle in little time.',fu:'When you can no longer lift that weight, your muscle can still handle a lighter one. Lowering the load lets you keep adding hard repetitions without doing another full set.',ej:['Have the lighter weights ready before you start.','Do the first part until you have 0 or 1 repetition left.','Lower the weight and continue right away, without rest.','Repeat until you finish every step.'],fi:'If your technique breaks down, stop there.'},
+rp:{n:'Rest-pause',r:'Same weight with very short rests',ob:'Do more repetitions with a challenging weight.',fu:'A very short rest is enough to recover part of your strength. That lets you add hard repetitions without lowering the load.',ej:['Do the first part until you have 0 or 1 repetition left.','Put the weight down and rest for the seconds shown.','Lift the same weight again.','Repeat until you finish.'],fi:'Stop if you cannot reach the minimum repetitions.'},
+myo:{n:'Myo-reps',r:'One long set and several mini-sets',ob:'A lot of stimulus for the muscle in little time.',fu:'The first set takes the muscle close to its limit. Because the rests are very short, every mini-set starts out hard.',ej:['Do the activation set, leaving 1 or 2 repetitions in reserve.','Rest for the seconds shown and stay focused.','Do a mini-set with the same weight.','Repeat rest and mini-set until you finish.'],fi:'Stop when you cannot reach 3 repetitions in a mini-set.'},
+clu:{n:'Cluster',r:'One set split into short blocks',ob:'Move the weight with good speed and technique on every repetition.',fu:'Short rests inside the set reduce fatigue. Every repetition stays fast and clean, which you could not sustain in one go.',ej:['Do the repetitions in the block, fast and clean.','Put the weight down and rest for the seconds shown.','Continue with the next block, same weight.'],fi:'If the weight slows down, stop there.'},
+top:{n:'Top set + back-off sets',r:'One heavy set, then lighter ones',ob:'Work on strength and then add volume.',fu:'You do the heaviest work while fresh. Then, with less weight, you finish the job with good technique.',ej:['Do the heavy set, leaving 1 or 2 repetitions in reserve.','Take the full rest.','Lower the weight and do the back-off sets.'],fi:'If you miss the minimum on the back-off sets, go a little lighter.'},
+par:{n:'Partials at the end',r:'Half range when full repetitions run out',ob:'Keep working the muscle when full repetitions run out.',fu:'As you tire, you lose part of the range first. Where the muscle is stretched you can still keep going.',ej:['Do as many full repetitions as you can.','Without letting go, continue with half range where the muscle stretches.','Short, controlled movement, no bouncing.'],fi:'Stop if you start swinging.'},
+fo:{n:'Forced reps',r:'A partner helps with the last ones',ob:'Go slightly past your limit with help.',fu:'With minimal help you complete 1 to 3 repetitions you could not do alone. It is very tiring, so it is used sparingly.',ej:['Do the set until you cannot do another one.','Your partner helps just enough to keep the weight moving.','Lower it yourself, under control.'],fi:'Maximum 3 with help.',av:'Only do this if you have a spotter.'},
+ne:{n:'Negatives',r:'Slowly lower a weight that is hard to lift',ob:'Build strength on the way down.',fu:'You can control more weight lowering than lifting. Using that phase gives a strong stimulus with few repetitions.',ej:['Lift the weight with help.','Lower it yourself, counting 4 to 5 seconds.','Lift again with help and repeat.'],fi:'When you cannot slow the descent, stop.',av:'Only do this if you have a spotter.'},
+iso:{n:'Isometric finish',r:'Finish by holding the position',ob:'Get more from the muscle without moving the weight.',fu:'When you run out of repetitions, you can still hold. It adds tension and improves control.',ej:['Do the repetitions shown.','On the last one, stay still in the hardest position.','Hold for the time shown, and keep breathing.'],fi:'Stop when you lose the position.'},
+su:{n:'Superset',r:'Two exercises back to back',ob:'Do more work in less time.',fu:'You go from one exercise to the other without stopping. You save time and make the session more demanding.',ej:['Have both stations ready.','Do the first exercise.','Move to the second one without rest.','Only then, rest.'],fi:'If the second one gets sloppy, lower the weight.'},
+pre:{n:'Pre-exhaustion',r:'Isolation first, then a compound exercise',ob:'Make the target muscle work harder in the big exercise.',fu:'You tire it first with an isolation exercise, so you feel it more in the next one. You will lift less weight, and that is normal.',ej:['Do the isolation exercise, leaving 1 repetition.','Go straight to the big exercise.','Use less weight than usual.'],fi:'If you lose technique in the second one, stop.'},
+me:{n:'Mechanical drop set',r:'Same weight, easier variation each time',ob:'Extend the set without changing the weight.',fu:'Changing your grip or angle puts you in a stronger position, so you can keep going with the same load.',ej:['Start with the hardest variation.','When you cannot do another one, switch to the next.','Continue without rest.'],fi:'Stop once you complete all variations.'},
+le:{n:'Slow lowering',r:'Control the way down on every repetition',ob:'More control and more tension on every repetition.',fu:'Slowing the descent makes you use the muscle, not momentum. Less weight is enough to make it hard.',ej:['Lift normally, in 1 second.','Lower while counting 4 seconds.','Without bouncing at the bottom, lift again.'],fi:'Stop when you cannot slow the descent.'},
+ola:{n:'Wave loading',r:'The weight goes up at each step',ob:'Reach heavy weights well prepared.',fu:'Each step prepares you for the next. You practice with heavy loads without wearing yourself out.',ej:['Start with the lightest step.','Rest for the minutes shown.','Raise the weight and lower the repetitions.'],fi:'Never reach your limit on any step.'},
+pau:{n:'Pause at the sticking point',r:'Stop where it is hardest',ob:'Build strength where the movement gets stuck.',fu:'Pausing removes momentum, so you come out on strength alone. You improve mostly in that position.',ej:['Lower under control to the point shown.','Pause 2 or 3 seconds without relaxing.','Lift with full intent.'],fi:'If you relax during the pause, stop.'},
+hp:{n:'Heavy partials',r:'More weight in your strongest range',ob:'Get used to heavy loads in your strongest range.',fu:'You are stronger in one part of the range. Training it with more weight mostly improves that part.',ej:['Use safety pins or stops.','Do only the range Christian showed you.','Control every repetition, no bouncing.'],fi:'If you lose your posture, stop.',av:'Use safety pins.'},
+con:{n:'Contrast',r:'Heavy, then explosive',ob:'Become faster and more explosive.',fu:'After a heavy effort, some people move faster. That is why it is paired with an explosive movement.',ej:['Do the heavy repetitions without reaching your limit.','Rest as shown.','Do the explosive movement at full speed.'],fi:'If you lose speed, stop.'},
+exp:{n:'Explosive set',r:'Light and at full speed',ob:'Move the weight as fast as possible.',fu:'Power is trained with speed: few repetitions, far from fatigue.',ej:['Lift as fast as you can without losing technique.','Lower under control.','Every repetition should be equally fast.'],fi:'As soon as you slow down, stop.'},
+den:{n:'Every minute set',r:'One block at the start of each minute',ob:'Do a lot of work at a set pace.',fu:'The clock organizes the effort: if you finish quickly, you rest more. It is easy to measure and improve.',ej:['Start the clock.','Do the repetitions at the start of each minute.','Rest until the next minute.'],fi:'Stop if you cannot finish within the minute.'}
+}};
+// Frases de los pasos (el Coach las guarda en español; la app las traduce si el alumno usa inglés)
+const _INTEN_FR = {'Hipertrofia':'Muscle growth','Fuerza':'Strength','Potencia':'Power','Resistencia':'Endurance','Con tu peso':'With your weight','Hasta que te quede 0 o 1':'Until you have 0 or 1 left','Bajada':'Drop','Seguís enseguida':'Continue right away','Sin pausa: bajá el peso':'No rest: lower the weight','Primera parte':'First part','Mini-serie':'Mini-set','Mismo peso':'Same weight','Activación':'Activation','Te quedan 1 o 2':'1 or 2 left','Bloque':'Block','Rápido y prolijo':'Fast and clean','Serie pesada':'Heavy set','Descarga':'Back-off','Más liviano':'Lighter','Completas':'Full range','Parciales':'Partials','Medio recorrido':'Half range','Sin pausa: mismo peso':'No rest: same weight','Tramo fuerte':'Strong range','Recorrido corto a propósito':'Short range on purpose','Vos solo':'On your own','Hasta que no salga otra':'Until you cannot do another','Con ayuda':'With help','Tu compañero te asiste':'Your partner assists','Sin pausa: con ayuda':'No rest: with help','Bajada lenta':'Slow lowering','4 a 5 segundos cada una':'4 to 5 seconds each','Repeticiones':'Repetitions','Te queda 0 o 1':'0 or 1 left','Aguantar':'Hold','Quieto, sin soltar':'Still, without letting go','Sin pausa: quedate quieto':'No rest: stay still','Primer ejercicio':'First exercise','Segundo ejercicio':'Second exercise','Sin pausa: cambiá de ejercicio':'No rest: switch exercise','Aislado':'Isolation','Ejercicio grande':'Compound exercise','La más difícil':'The hardest','Más fácil':'Easier','La más fácil':'The easiest','Sin pausa: cambiá de posición':'No rest: change position','Subís en 1, bajás en 4':'Up in 1, down in 4','Todas iguales':'All the same','Escalón':'Step','Te quedan 2 o 3':'2 or 3 left','Te quedan 2':'2 left','Te queda 1 o 2':'1 or 2 left','Con pausa de 2 a 3 s':'With a 2 to 3 s pause','Pesado':'Heavy','A máxima velocidad':'At full speed','Lejos del cansancio':'Far from fatigue','Minuto':'Minute','Al empezar el minuto':'At the start of the minute','Descansá lo que quede':'Rest until the next one','Sin pausa':'No rest'};
+// ── SERIES DE INTENSIDAD · app del alumno ──
+// El ejercicio trae ej.inten = {sis,obj,pasos:[{t,d,r,w,pa,pt}],desc,nota}. Ocupa el lugar de la ÚLTIMA serie.
+const _intenCtx = {};
+function _intenOn(ej){ return !!(ej && ej.inten && _INTEN_TXT.es[ej.inten.sis] && Array.isArray(ej.inten.pasos) && ej.inten.pasos.length); }
+function _intenFr(x){ x=String(x==null?'':x); if(_LANG!=='en') return x; if(_INTEN_FR[x]) return _INTEN_FR[x]; const m=x.match(/^(.*?) (\d+)$/); return (m&&_INTEN_FR[m[1]])?_INTEN_FR[m[1]]+' '+m[2]:x; }
+function _intenHTML(sp){
+  const c=_intenCtx[sp]; if(!c) return '';
+  const I=c.ej.inten, en=_LANG==='en', T=(_INTEN_TXT[en?'en':'es'])[I.sis], P=I.pasos, uni=_esUnilateralEj(c.ej), cu=_esMancuernaEj(c.ej)&&c.ej.mancUna!==true;
+  const U=c.ej.pesoUnit==='lb'?'lb':'kg', done=_getEdit(sp,'done')==='1', om=_getEdit(sp,'omitida')==='1';
+  const paso=done?P.length:Math.min(P.length,parseInt(_getEdit(sp,'_paso'))||0);
+  const esc=function(s){ return _compEsc(s).replace(/"/g,'&quot;'); };
+  const campo=function(i,k){ return i===0?(k==='r'?'reps':'peso'):('p'+(i+1)+(k==='r'?'_reps':'_peso')); };
+  const inp=function(i,k,v){ const f=campo(i,k), val=_getEdit(sp,f)||v||''; return '<input type="text" inputmode="'+(k==='w'?'decimal':'text')+'" value="'+esc(val)+'" placeholder="—" aria-label="'+(k==='r'?'Reps':(en?'Weight':'Peso'))+' '+(i+1)+'" onclick="event.stopPropagation()" onchange="_guardarEdit(\''+sp+'\',\''+f+'\',this.value)">'; };
+  let filas='';
+  P.forEach(function(p,i){
+    if(i){ const pa=parseInt(p.pa)||0; filas+='<div class="int-pa'+(pa?'':' cero')+'"><span>'+(pa?((p.pt?_intenFr(p.pt):(en?'Rest':'Descansá'))+' <b>'+_fmtPausa(pa)+'</b>'):esc(_intenFr(p.pt||'Sin pausa')))+'</span></div>'; }
+    const seg=_segDe(p.r), tid=sp+'_i'+i, num=/^[\d.,\s]+$/.test(String(p.w||''))||!p.w;
+    const lib=(i&&typeof _bibFind==='function')?_bibFind(p.t):null, yt=(lib&&lib.video)?_ytId(lib.video):'';
+    const nom=(lib&&en&&lib.nombreIngles)?lib.nombreIngles:_intenFr(p.t);
+    filas+='<div class="int-p'+(i<paso?' ok':(i===paso?' ac':''))+'">'
+      +'<button type="button" class="int-k" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')" aria-label="'+(en?'Step':'Paso')+' '+(i+1)+'"><i>'+(i+1)+'</i></button>'
+      +'<div class="int-t" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')"><b>'+esc(nom)+'</b><small>'+esc(_intenFr(p.d))+'</small>'+(yt?'<a onclick="event.stopPropagation();_playPausa(\''+yt+'\')">'+(en?'Watch video':'Ver video')+'</a>':'')+'</div>'
+      +'<div class="int-v">'+(seg?'<span class="tmr" id="tmr_'+tid+'" data-total="'+seg+'" onclick="event.stopPropagation();_tmrTap(\''+tid+'\')">'+esc(p.r)+'</span><small>'+(en?'time':'tiempo')+'</small>':inp(i,'r',p.r)+'<small>'+(uni?(en?'reps/side':'reps c/lado'):'reps')+'</small>')+'</div>'
+      +'<div class="int-v">'+(num?inp(i,'w',p.w)+'<small>'+U+(cu&&(i===0||!lib)?' c/u':'')+'</small>':'<em>'+esc(p.w)+'</em>')+'</div></div>';
+  });
+  const det=function(t,x,ab){ return '<details'+(ab?' open':'')+' onclick="event.stopPropagation()"><summary>'+t+'</summary>'+x+'</details>'; };
+  const fin=done?('<b>'+(en?'Set complete.':'Serie completa.')+'</b> '+(en?'Now rest':'Ahora descansá')+' '+_fmtPausa(I.desc||120)+'.'):('<b>'+(en?'When to stop:':'Cuándo terminar:')+'</b> '+T.fi);
+  return '<div class="int-h"><span class="s-num'+(done?' on':'')+'" onclick="event.stopPropagation();_serieTap(\''+sp+'\');_intenPinta(\''+sp+'\')">S'+c.num+'</span><div><small>'+(en?'Intensity set':'Serie de intensidad')+'</small><b>'+T.n+'</b></div><button class="s-del'+(om?' on':'')+'" onclick="event.stopPropagation();_serieNoHecha(\''+sp+'\')" title="'+(en?'I did not do it':'No la hice')+'">✕</button></div>'
+    +'<div class="int-b"><p class="int-u">'+T.r+'. '+(P.length>1?(en?'It is <b>one single set</b> in '+P.length+' steps: tap the number when you finish each one.':'Es <b>una sola serie</b> en '+P.length+' pasos: tocá el número al terminar cada uno.'):(en?'Tap the number when you finish.':'Tocá el número cuando la terminás.'))+'</p>'
+    +filas+'<p class="int-f">'+fin+'</p>'+(T.av?'<p class="int-f"><b>'+(en?'Important:':'Atención:')+'</b> '+T.av+'</p>':'')+(I.nota?'<p class="int-f"><b>'+(en?'Christian says:':'Christian te dice:')+'</b> '+esc(I.nota)+'</p>':'')
+    +det(en?'How to do it':'Cómo se hace','<ol>'+T.ej.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>',true)
+    +det(en?'What it is for':'Para qué sirve','<p>'+(I.obj?'<b>'+_intenFr(I.obj)+'.</b> ':'')+T.ob+'</p>')
+    +det(en?'Why it works':'Por qué funciona','<p>'+T.fu+'</p>')+'</div>';
+}
+function _intenCard(ej, sp, num){
+  _intenCtx[sp]={ej:ej,num:num};
+  const done=_getEdit(sp,'done')==='1', om=_getEdit(sp,'omitida')==='1';
+  return '<div id="sr_'+sp+'" class="serie-row int'+(done?' s-done':'')+(om?' s-omitida':'')+(document.documentElement.classList.contains('light')?' osc':'')+'" data-rest="'+(window._circLblOn?20:(parseInt(ej.inten.desc)||120))+'" data-iso="0">'+_intenHTML(sp)+'</div>';
+}
+function _intenPinta(sp){ const e=document.getElementById('sr_'+sp); if(!e||!_intenCtx[sp]) return; const ab=[].map.call(e.querySelectorAll('details'),function(d){return d.open;}); e.innerHTML=_intenHTML(sp); [].forEach.call(e.querySelectorAll('details'),function(d,i){ if(ab[i]!=null) d.open=ab[i]; }); }
+function _intenPaso(sp,i){
+  const c=_intenCtx[sp]; if(!c) return; const P=c.ej.inten.pasos, done=_getEdit(sp,'done')==='1';
+  const paso=done?P.length:(parseInt(_getEdit(sp,'_paso'))||0);
+  if(i<paso){ if(done) _serieTap(sp); _guardarEdit(sp,'_paso',i); }          // tocar uno hecho = volver a ese paso
+  else {
+    _guardarEdit(sp,'_paso',i+1);
+    if(i+1>=P.length){ if(!done) _serieTap(sp); }                             // último paso: queda hecha y arranca el descanso
+    else { const s=parseInt(P[i+1].pa)||0; if(s>0) _restStart(s); }
+  }
+  _intenPinta(sp); _updProgreso();
+}
+/*<INTENSIDAD*/</script></head>
 <body>
 
 <script>
@@ -1199,8 +1314,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261223151722 por un timestamp en cada deploy
-const _APP_VERSION = '20261223151722';
+// deploy.bat reemplaza 20261224084833 por un timestamp en cada deploy
+const _APP_VERSION = '20261224084833';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -1288,7 +1403,7 @@ function _sigOf(ej){
   try{ if(typeof _plan!=='undefined' && _plan && _plan.id) pid=String(_plan.id); }catch(e){}
   var ser=(ej&&Array.isArray(ej.series))?ej.series:[];
   var presc=ser.map(function(s){ s=s||{}; return (s.reps||'')+':'+(s.peso||'')+':'+(s.rir||'')+':'+(s.pausa||'')+':'+(s.tipo||''); }).join(',');
-  return pid+'|'+String((ej&&ej.nombre)||'')+'|'+ser.length+'|'+presc;
+  return pid+'|'+String((ej&&ej.nombre)||'')+'|'+ser.length+'|'+presc+((ej&&ej.inten)?'|'+ej.inten.sis+(ej.inten.pasos||[]).map(function(p){return (p.r||'')+':'+(p.w||'');}).join(','):'');
 }
 // Borra TODO lo que el alumno cargó en un lugar (sustitución + series realizadas + drops) y lo sincroniza
 function _purgarSlot(sp){
@@ -3342,7 +3457,8 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
     const _extra = parseInt(savePrefix ? _getEdit(savePrefix,'_extra') : '')||0;
     const _delSet = new Set(String(savePrefix ? (_getEdit(savePrefix,'_del')||'') : '').split(',').filter(x=>x!=='').map(Number));
     const _items=[];
-    arr.forEach((s,idx)=>{ if(!_delSet.has(idx)) _items.push({s:s,idx:idx}); });
+    const _saltar=(flush && _intenOn(ej)) ? arr.length-1 : -1;   // la última serie va en su propia tarjeta
+    arr.forEach((s,idx)=>{ if(!_delSet.has(idx) && idx!==_saltar) _items.push({s:s,idx:idx}); });
     const _lastP = arr.length ? (arr[arr.length-1].pausa||'') : '';
     for(let j=0;j<_extra;j++){ const idx=arr.length+j; if(!_delSet.has(idx)) _items.push({s:{reps:'',peso:'',rir:'',pausa:_lastP}, idx:idx}); }
     // Pausa activa intercalada: debajo de cada serie va su ejercicio de pausa (solo en la tabla principal · flush)
@@ -3452,7 +3568,8 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
   ) : '';
 
   // Sistema / técnica de la serie → banda azul (prioridad: técnica del ejercicio, luego sistema del bloque, luego "simple")
-  const _sisTipo = (ej.tecnica && ej.tecnica.tipo) ? ej.tecnica.tipo : ((ej.tecnica && (ej.tecnica.tecnica||ej.tecnica.familia)) ? _tecNorm(ej.tecnica).tipo : '');
+  const _inten = !!sEfec && _intenOn(ej);
+  const _sisTipo = _inten ? '' : (ej.tecnica && ej.tecnica.tipo) ? ej.tecnica.tipo : ((ej.tecnica && (ej.tecnica.tecnica||ej.tecnica.familia)) ? _tecNorm(ej.tecnica).tipo : '');
   const _tecLbl  = (_sisTipo && _TEC_APP[_sisTipo]) ? _TEC_APP[_sisTipo].lbl : '';
   const _stRaw   = _tecLbl || String(serieLbl).trim();
   const _bandaTxt = (!_stRaw || /simple|straight/i.test(_stRaw))
@@ -3464,6 +3581,7 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
       _seriesTable(sEfec, 'S', _sp+'_efec', uid, nApro, true)+
     '</div>'
   ) : '';
+  const intenSection = _inten ? _intenCard(ej, _sp+'_efec_'+(sEfec.length-1), nApro+sEfec.length) : '';
 
   // Sección de dropsets
   const _sisLbl = (_sisTipo && _TEC_APP[_sisTipo]) ? ('⚙ '+_TEC_APP[_sisTipo].ic+' '+_TEC_APP[_sisTipo].lbl.toUpperCase()) : _t('series_drop');
@@ -3482,7 +3600,7 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
     return '<div class="prog-badge">📈 Próxima sesión: <strong>'+progData.sugerido+' kg</strong>'+(progData.fromHistory?' (historial)':' (estimado)')+'</div>';
   })();
 
-  const seriesTable = aproSection + efecSection + dropSection;   // progBadge (Próxima sesión) movido a Estadísticas
+  const seriesTable = aproSection + ((_inten && sEfec.length===1) ? '' : efecSection) + intenSection + dropSection;   // progBadge (Próxima sesión) movido a Estadísticas
 
   // ── EJERCICIO EN LA PAUSA (descanso activo · series con pausa combinadas) — Pro B (tarjeta oscura) ──
   const _pausaHTML = (() => {
@@ -3578,7 +3696,7 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
   const _hasFicha = !!fichaHTML;
 
   // Técnica avanzada (Etapa 2): etiqueta + chips + paso
-  const _tecApp = _tecAppHTML(ej);
+  const _tecApp = _inten ? '' : _tecAppHTML(ej);
   // Nota verde si el alumno sustituyó el ejercicio
   const _sustNote = _sust
     ? '<div style="margin:8px 0 0 12px;font-size:11px;color:#9cc6ef;background:rgba(58,110,165,.08);border:1px solid rgba(58,110,165,.22);border-radius:8px;padding:7px 10px;line-height:1.45;">⇄ <b style="color:#bcd9f5;">'+(_LANG==="en"?"Changed by you.":"Cambiado por vos.")+'</b> '+(_LANG==="en"?"Original":"Original")+': '+_nomOrig+'. <span style="color:#8fb7e6;text-decoration:underline;cursor:pointer;" onclick="_revertirEj(\''+uid+'\')">'+(_LANG==="en"?"Back to original":"Volver al original")+'</span></div>'
