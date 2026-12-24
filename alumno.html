@@ -615,21 +615,25 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 .par-tabs .par-st{position:relative;z-index:2;flex:1;text-align:center;padding:9px 6px;font-size:12.5px;font-weight:800;letter-spacing:.3px;color:var(--muted,#8aa0b6);cursor:pointer;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .par-tabs .par-st.on{color:#fff;}
 </style><style>/*INTENSIDAD>*//* ── Series de intensidad: mismos colores de la app, otro diseño ── */
-.serie-row.int{margin:14px 0 0;border-radius:12px;overflow:hidden;background:#fff;color:#20242c;box-shadow:0 6px 16px rgba(0,0,0,.30);cursor:default}
-.int-h{display:flex;align-items:center;gap:11px;padding:12px 13px;background:linear-gradient(110deg,#a9d4f7 0%,#6fabdf 42%,#3A6EA5 100%);color:#0e2440}
-.int-h>div{flex:1;min-width:0}.int-h small{display:block;font-size:11.5px;font-weight:700;line-height:1.2}.int-h b{display:block;font-size:19px;font-weight:900;line-height:1.15}.int-h .s-num{cursor:pointer;background:#fff;border-color:#fff;color:#24507f;flex-shrink:0}.int-h .s-num.on{background:#1f4f80;border-color:#1f4f80;color:#fff}.int-h .s-del{color:#eaf4fd;flex-shrink:0}
-.int-b{padding:4px 11px 6px}.int-u{margin:9px 2px 11px;font-size:13px;line-height:1.45;color:#4b566b}
-.int-p{display:grid;grid-template-columns:40px minmax(0,1fr) 62px 62px;gap:6px;align-items:center;background:#f5f7fa;border:1.5px solid #e4e9f0;border-radius:12px;padding:9px 7px 9px 6px}
-.int-p.ac{border-color:#5b9bd8;background:#eef6fe}.int-p.ok,.int.s-done .int-p{background:#e9f1f9;border-color:#3A6EA5}
-.int-k{width:40px;height:44px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer}.int-k i{font-style:normal;width:32px;height:32px;border-radius:50%;border:2px solid #7db3e4;background:#fff;color:#2b5f94;font-weight:900;font-size:15px;display:grid;place-items:center}.int-p.ac .int-k i{border-color:#3A6EA5}.int-p.ok .int-k i,.int.s-done .int-k i{background:#3A6EA5;border-color:#3A6EA5;color:#fff}
+/* la última serie y sus pasos son un solo bloque dentro de la tabla */
+.serie-row.int-1>td{background:#e6f1fc!important;border-bottom:0!important}.serie-row.int-1>td:first-child{border-radius:11px 0 0 0!important}.serie-row.int-1>td:last-child{border-radius:0 11px 0 0!important}
+.serie-row.int-1.s-omitida>td{background:#fdecec!important}
+.s-num.med{border-color:#3A6EA5;color:#24507f;background:linear-gradient(90deg,#a9d4f7 50%,#fff 50%)}
+.int-al{font-size:9.5px;font-weight:800;color:#3A6EA5;line-height:1.1;margin-top:1px}html.light .int-al{color:#8cc3f2}
+.int-tr>td{padding:0;border:0;text-align:left}.int{margin-top:-6px;background:#e6f1fc;border-radius:0 0 11px 11px;border-bottom:3px solid #3A6EA5;color:#20242c;overflow:hidden}
+.int-h{padding:7px 12px 8px;background:linear-gradient(110deg,#a9d4f7 0%,#6fabdf 55%,#3A6EA5 130%);color:#0e2440}.int-h b{font-size:15px;font-weight:900;margin-right:8px}.int-h small{font-size:12px;font-weight:600}
+.int-b{padding:2px 8px 4px}.int-u{margin:8px 4px 0;font-size:12.5px;line-height:1.5;color:#3f4b61}
+.int-p{display:grid;grid-template-columns:40px minmax(0,1fr) 62px 62px;gap:6px;align-items:center;background:#fff;border:1.5px solid #d5e4f3;border-radius:12px;padding:9px 7px 9px 6px}
+.int-p.ac{border-color:#5b9bd8}.int-p.ok,.s-done+.int-tr .int-p{background:#dbe9f7;border-color:#3A6EA5}
+.int-k{width:40px;height:44px;background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer}.int-k i{font-style:normal;width:32px;height:32px;border-radius:50%;border:2px solid #7db3e4;background:#fff;color:#2b5f94;font-weight:900;font-size:15px;display:grid;place-items:center}.int-p.ac .int-k i{border-color:#3A6EA5}.int-p.ok .int-k i,.s-done+.int-tr .int-k i{background:#3A6EA5;border-color:#3A6EA5;color:#fff}
 .int-t{cursor:pointer}.int-t b{display:block;font-size:14px;font-weight:800;line-height:1.2}.int-t small{display:block;font-size:12px;color:#5b6678;line-height:1.3;margin-top:1px}.int-t a{display:inline-block;color:#2f6aa8;font-size:12.5px;font-weight:800;text-decoration:underline;padding:5px 0 2px}
 .int-v{text-align:center}.int-v input,.int-v .tmr,.int-v em{line-height:1.2;display:block;width:100%;background:transparent;border:0;outline:none;color:inherit;text-align:center;font-weight:800;font-size:16px;font-family:inherit;padding:3px 0;font-style:normal}.int-v em{font-size:12.5px}.int-v .tmr{color:#2f6aa8;cursor:pointer}.int-v small{display:block;font-size:11px;font-weight:700;color:#5b6678;line-height:1.1}
-.int-pa{padding:0 0 0 19px;height:34px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:#2f6aa8}.int-pa::before{content:"";width:3px;height:100%;background:repeating-linear-gradient(180deg,#7db3e4 0 5px,transparent 5px 9px);margin-right:13px}.int-pa.cero::before{background:#7db3e4}.int-pa span{background:#e5f1fc;border-radius:999px;padding:4px 12px}
-.int-f{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#eef6fe;font-size:13px;line-height:1.45;color:#33445c}.int-f+details{margin-top:8px}
-.int details{border-top:1px solid #e4e9f0}.int summary{cursor:pointer;padding:12px 2px;font-size:13.5px;font-weight:800;color:#24507f}.int details p,.int details ol{margin:0 2px 12px;font-size:13.5px;line-height:1.5;color:#33445c}.int details ol{padding-left:20px}.int details li{margin-bottom:5px}
-.serie-row.int.s-omitida .int-p{opacity:.45;text-decoration:line-through}
+.int-pa{padding:0 0 0 19px;height:34px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:#2f6aa8}.int-pa::before{content:"";width:3px;height:100%;background:repeating-linear-gradient(180deg,#7db3e4 0 5px,transparent 5px 9px);margin-right:13px}.int-pa.cero::before{background:#7db3e4}.int-pa span{background:#fff;border-radius:999px;padding:4px 12px}
+.int-f{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff;font-size:13px;line-height:1.45;color:#33445c}.int-f+details{margin-top:8px}
+.int details{border-top:1px solid #cfe0f1;margin-top:8px}.int summary{cursor:pointer;padding:12px 2px;font-size:13.5px;font-weight:800;color:#24507f}.int details p,.int details ol{margin:0 2px 12px;font-size:13.5px;line-height:1.5;color:#33445c}.int details ol{padding-left:20px}.int details li{margin-bottom:5px}
+.s-omitida+.int-tr .int-p{opacity:.45;text-decoration:line-through}
 /* tema claro de la app: las tablas van oscuras */
-.serie-row.int.osc{background:#050506;color:#eef1f5}.int.osc .int-p{background:#0c1018;border-color:#1c222e}.int.osc .int-p.ac{background:#10203a;border-color:#5b9bd8}.int.osc .int-p.ok,.int.osc.s-done .int-p{background:#122238;border-color:#3A6EA5}.int.osc .int-u,.int.osc .int-t small,.int.osc .int-v small{color:#a9b4c8}.int.osc .int-f{background:#10203a;color:#d5e2f3}.int.osc details{border-color:#1c222e}.int.osc summary{color:#a9d4f7}.int.osc details p,.int.osc details ol{color:#d0d8e6}.int.osc .int-pa span{background:#10203a;color:#a9d4f7}.int.osc .int-t a,.int.osc .int-v .tmr{color:#8cc3f2}
+html.light .serie-row.int-1>td{background:#10203a!important}html.light .serie-row.int-1.s-omitida>td{background:#3a1a1d!important}html.light .s-num.med{background:linear-gradient(90deg,#3A6EA5 50%,#14161a 50%);color:#fff}.osc .int{background:#10203a;color:#eef1f5}.osc .int-p{background:#0c1018;border-color:#24344f}.osc .int-p.ac{border-color:#5b9bd8}.osc .int-p.ok,.s-done+.int-tr.osc .int-p{background:#1a3150;border-color:#3A6EA5}.osc .int-u,.osc .int-t small,.osc .int-v small{color:#b4c0d3}.osc .int-f{background:#0c1018;color:#d5e2f3}.osc details{border-color:#24344f!important}.osc summary{color:#a9d4f7}.osc details p,.osc details ol{color:#d0d8e6}.osc .int-pa span{background:#0c1018;color:#a9d4f7}.osc .int-t a,.osc .int-v .tmr{color:#8cc3f2}
 @media(max-width:359px){.int-p{grid-template-columns:36px minmax(0,1fr) 52px 50px;gap:4px}}
 /*<INTENSIDAD*/</style>
 <script>/*INTENSIDAD>*/// ── SERIES DE INTENSIDAD · biblioteca compartida (Coach y App) ──
@@ -680,7 +684,7 @@ den:{n:'Every minute set',r:'One block at the start of each minute',ob:'Do a lot
 // Frases de los pasos (el Coach las guarda en español; la app las traduce si el alumno usa inglés)
 const _INTEN_FR = {'Hipertrofia':'Muscle growth','Fuerza':'Strength','Potencia':'Power','Resistencia':'Endurance','Con tu peso':'With your weight','Hasta que te quede 0 o 1':'Until you have 0 or 1 left','Bajada':'Drop','Seguís enseguida':'Continue right away','Sin pausa: bajá el peso':'No rest: lower the weight','Primera parte':'First part','Mini-serie':'Mini-set','Mismo peso':'Same weight','Activación':'Activation','Te quedan 1 o 2':'1 or 2 left','Bloque':'Block','Rápido y prolijo':'Fast and clean','Serie pesada':'Heavy set','Descarga':'Back-off','Más liviano':'Lighter','Completas':'Full range','Parciales':'Partials','Medio recorrido':'Half range','Sin pausa: mismo peso':'No rest: same weight','Tramo fuerte':'Strong range','Recorrido corto a propósito':'Short range on purpose','Vos solo':'On your own','Hasta que no salga otra':'Until you cannot do another','Con ayuda':'With help','Tu compañero te asiste':'Your partner assists','Sin pausa: con ayuda':'No rest: with help','Bajada lenta':'Slow lowering','4 a 5 segundos cada una':'4 to 5 seconds each','Repeticiones':'Repetitions','Te queda 0 o 1':'0 or 1 left','Aguantar':'Hold','Quieto, sin soltar':'Still, without letting go','Sin pausa: quedate quieto':'No rest: stay still','Primer ejercicio':'First exercise','Segundo ejercicio':'Second exercise','Sin pausa: cambiá de ejercicio':'No rest: switch exercise','Aislado':'Isolation','Ejercicio grande':'Compound exercise','La más difícil':'The hardest','Más fácil':'Easier','La más fácil':'The easiest','Sin pausa: cambiá de posición':'No rest: change position','Subís en 1, bajás en 4':'Up in 1, down in 4','Todas iguales':'All the same','Escalón':'Step','Te quedan 2 o 3':'2 or 3 left','Te quedan 2':'2 left','Te queda 1 o 2':'1 or 2 left','Con pausa de 2 a 3 s':'With a 2 to 3 s pause','Pesado':'Heavy','A máxima velocidad':'At full speed','Lejos del cansancio':'Far from fatigue','Minuto':'Minute','Al empezar el minuto':'At the start of the minute','Descansá lo que quede':'Rest until the next one','Sin pausa':'No rest'};
 // ── SERIES DE INTENSIDAD · app del alumno ──
-// El ejercicio trae ej.inten = {sis,obj,pasos:[{t,d,r,w,pa,pt}],desc,nota}. Ocupa el lugar de la ÚLTIMA serie.
+// El ejercicio trae ej.inten = {sis,obj,pasos:[{t,d,r,w,pa,pt}],desc,nota}. Es la ÚLTIMA serie: su fila es el paso 1 y los demás pasos cuelgan de ella, en la misma tabla.
 const _intenCtx = {};
 function _intenOn(ej){ return !!(ej && ej.inten && _INTEN_TXT.es[ej.inten.sis] && Array.isArray(ej.inten.pasos) && ej.inten.pasos.length); }
 function _intenFr(x){ x=String(x==null?'':x); if(_LANG!=='en') return x; if(_INTEN_FR[x]) return _INTEN_FR[x]; const m=x.match(/^(.*?) (\d+)$/); return (m&&_INTEN_FR[m[1]])?_INTEN_FR[m[1]]+' '+m[2]:x; }
@@ -694,6 +698,7 @@ function _intenHTML(sp){
   const inp=function(i,k,v){ const f=campo(i,k), val=_getEdit(sp,f)||v||''; return '<input type="text" inputmode="'+(k==='w'?'decimal':'text')+'" value="'+esc(val)+'" placeholder="—" aria-label="'+(k==='r'?'Reps':(en?'Weight':'Peso'))+' '+(i+1)+'" onclick="event.stopPropagation()" onchange="_guardarEdit(\''+sp+'\',\''+f+'\',this.value)">'; };
   let filas='';
   P.forEach(function(p,i){
+    if(!i) return;   // el paso 1 es la fila de la serie
     if(i){ const pa=parseInt(p.pa)||0; filas+='<div class="int-pa'+(pa?'':' cero')+'"><span>'+(pa?((p.pt?_intenFr(p.pt):(en?'Rest':'Descansá'))+' <b>'+_fmtPausa(pa)+'</b>'):esc(_intenFr(p.pt||'Sin pausa')))+'</span></div>'; }
     const seg=_segDe(p.r), tid=sp+'_i'+i, num=/^[\d.,\s]+$/.test(String(p.w||''))||!p.w;
     const lib=(i&&typeof _bibFind==='function')?_bibFind(p.t):null, yt=(lib&&lib.video)?_ytId(lib.video):'';
@@ -706,19 +711,28 @@ function _intenHTML(sp){
   });
   const det=function(t,x,ab){ return '<details'+(ab?' open':'')+' onclick="event.stopPropagation()"><summary>'+t+'</summary>'+x+'</details>'; };
   const fin=done?('<b>'+(en?'Set complete.':'Serie completa.')+'</b> '+(en?'Now rest':'Ahora descansá')+' '+_fmtPausa(I.desc||120)+'.'):('<b>'+(en?'When to stop:':'Cuándo terminar:')+'</b> '+T.fi);
-  return '<div class="int-h"><span class="s-num'+(done?' on':'')+'" onclick="event.stopPropagation();_serieTap(\''+sp+'\');_intenPinta(\''+sp+'\')">S'+c.num+'</span><div><small>'+(en?'Intensity set':'Serie de intensidad')+'</small><b>'+T.n+'</b></div><button class="s-del'+(om?' on':'')+'" onclick="event.stopPropagation();_serieNoHecha(\''+sp+'\')" title="'+(en?'I did not do it':'No la hice')+'">✕</button></div>'
-    +'<div class="int-b"><p class="int-u">'+T.r+'. '+(P.length>1?(en?'It is <b>one single set</b> in '+P.length+' steps: tap the number when you finish each one.':'Es <b>una sola serie</b> en '+P.length+' pasos: tocá el número al terminar cada uno.'):(en?'Tap the number when you finish.':'Tocá el número cuando la terminás.'))+'</p>'
+  const p1=esc(_intenFr(P[0].t))+(P[0].d?': '+esc(_intenFr(P[0].d)).replace(/^./,function(x){return x.toLowerCase();}):'');
+  return '<div class="int-h"><b>'+T.n+'</b><small>'+T.r+'</small></div>'
+    +'<div class="int-b"><p class="int-u">'+(P.length>1?(en?'Tap <b>S'+c.num+'</b> when you finish the first part and keep going below.':'Tocá <b>S'+c.num+'</b> al terminar la primera parte y seguí con lo de abajo.'):(en?'Tap <b>S'+c.num+'</b> when you finish.':'Tocá <b>S'+c.num+'</b> cuando la terminás.'))+'<br><b>'+p1+'</b></p>'
     +filas+'<p class="int-f">'+fin+'</p>'+(T.av?'<p class="int-f"><b>'+(en?'Important:':'Atención:')+'</b> '+T.av+'</p>':'')+(I.nota?'<p class="int-f"><b>'+(en?'Christian says:':'Christian te dice:')+'</b> '+esc(I.nota)+'</p>':'')
-    +det(en?'How to do it':'Cómo se hace','<ol>'+T.ej.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>',true)
-    +det(en?'What it is for':'Para qué sirve','<p>'+(I.obj?'<b>'+_intenFr(I.obj)+'.</b> ':'')+T.ob+'</p>')
-    +det(en?'Why it works':'Por qué funciona','<p>'+T.fu+'</p>')+'</div>';
+    +det(en?'How to do it and why':'Cómo se hace y para qué sirve','<ol>'+T.ej.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol><p>'+(I.obj?'<b>'+_intenFr(I.obj)+'.</b> ':'')+T.ob+'</p><p>'+T.fu+'</p>')+'</div>';
 }
-function _intenCard(ej, sp, num){
+// Datos de la fila: los del paso 1, con el descanso que va al terminar toda la serie
+function _intenSerie(ej,s){ const I=ej.inten,P=I.pasos[0]; return Object.assign({},s,{reps:P.r||s.reps,peso:P.w||s.peso,pausa:(parseInt(I.desc)||120)+' seg'}); }
+function _intenFila(ej, sp, num, cols, fila){
   _intenCtx[sp]={ej:ej,num:num};
-  const done=_getEdit(sp,'done')==='1', om=_getEdit(sp,'omitida')==='1';
-  return '<div id="sr_'+sp+'" class="serie-row int'+(done?' s-done':'')+(om?' s-omitida':'')+(document.documentElement.classList.contains('light')?' osc':'')+'" data-rest="'+(window._circLblOn?20:(parseInt(ej.inten.desc)||120))+'" data-iso="0">'+_intenHTML(sp)+'</div>';
+  const I=ej.inten, pz='>'+_fmtPausa((parseInt(I.desc)||120)+' seg')+'</td>';
+  if((parseInt(_getEdit(sp,'_paso'))||0)>0) fila=fila.replace('class="s-num"','class="s-num med"');
+  if(I.pasos.length>1) fila=fila.replace(pz, pz.replace('</td>','<div class="int-al">'+(_LANG==='en'?'at the end':'al final')+'</div></td>'));
+  return fila.replace('class="serie-row','class="serie-row int-1').replace("_serieTap('"+sp+"')","_intenTap('"+sp+"')")
+    +'<tr class="int-tr'+(document.documentElement.classList.contains('light')?' osc':'')+'"><td colspan="'+cols+'"><div class="int" id="int_'+sp+'">'+_intenHTML(sp)+'</div></td></tr>';
 }
-function _intenPinta(sp){ const e=document.getElementById('sr_'+sp); if(!e||!_intenCtx[sp]) return; const ab=[].map.call(e.querySelectorAll('details'),function(d){return d.open;}); e.innerHTML=_intenHTML(sp); [].forEach.call(e.querySelectorAll('details'),function(d,i){ if(ab[i]!=null) d.open=ab[i]; }); }
+function _intenPinta(sp){ const e=document.getElementById('int_'+sp); if(!e||!_intenCtx[sp]) return; const f=document.getElementById('sr_'+sp), n=f&&f.querySelector('.s-num'); if(n) n.classList.toggle('med',_getEdit(sp,'done')!=='1'&&(parseInt(_getEdit(sp,'_paso'))||0)>0); const ab=[].map.call(e.querySelectorAll('details'),function(d){return d.open;}); e.innerHTML=_intenHTML(sp); [].forEach.call(e.querySelectorAll('details'),function(d,i){ if(ab[i]!=null) d.open=ab[i]; }); }
+// Tocar la S: avanza un paso. Si ya estaba completa, la desmarca entera.
+function _intenTap(sp){
+  if(_getEdit(sp,'done')==='1'){ _guardarEdit(sp,'_paso',0); _serieTap(sp); _intenPinta(sp); _updProgreso(); return; }
+  const c=_intenCtx[sp]; if(c) _intenPaso(sp, Math.min(c.ej.inten.pasos.length-1, parseInt(_getEdit(sp,'_paso'))||0));
+}
 function _intenPaso(sp,i){
   const c=_intenCtx[sp]; if(!c) return; const P=c.ej.inten.pasos, done=_getEdit(sp,'done')==='1';
   const paso=done?P.length:(parseInt(_getEdit(sp,'_paso'))||0);
@@ -1314,8 +1328,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261224084833 por un timestamp en cada deploy
-const _APP_VERSION = '20261224084833';
+// deploy.bat reemplaza 20261224091942 por un timestamp en cada deploy
+const _APP_VERSION = '20261224091942';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -3457,8 +3471,7 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
     const _extra = parseInt(savePrefix ? _getEdit(savePrefix,'_extra') : '')||0;
     const _delSet = new Set(String(savePrefix ? (_getEdit(savePrefix,'_del')||'') : '').split(',').filter(x=>x!=='').map(Number));
     const _items=[];
-    const _saltar=(flush && _intenOn(ej)) ? arr.length-1 : -1;   // la última serie va en su propia tarjeta
-    arr.forEach((s,idx)=>{ if(!_delSet.has(idx) && idx!==_saltar) _items.push({s:s,idx:idx}); });
+    arr.forEach((s,idx)=>{ if(!_delSet.has(idx)) _items.push({s:s,idx:idx}); });
     const _lastP = arr.length ? (arr[arr.length-1].pausa||'') : '';
     for(let j=0;j<_extra;j++){ const idx=arr.length+j; if(!_delSet.has(idx)) _items.push({s:{reps:'',peso:'',rir:'',pausa:_lastP}, idx:idx}); }
     // Pausa activa intercalada: debajo de cada serie va su ejercicio de pausa (solo en la tabla principal · flush)
@@ -3473,7 +3486,9 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
     const _paSh = _wt ? '0 6px 16px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3)' : '0 6px 16px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)';
     let _ln=0;
     const rows = _items.map(it=>{ _ln++; const labelNum=offset+_ln;
-      let r = _mkRow(it.s,it.idx,labelNum,'','');   // una sola fila; si es unilateral, las reps van "c/lado"
+      const _esInt = flush && it.idx===arr.length-1 && _intenOn(ej);   // última serie con sistema de intensidad: sus pasos cuelgan de la fila
+      let r = _mkRow(_esInt?_intenSerie(ej,it.s):it.s,it.idx,labelNum,'','');   // una sola fila; si es unilateral, las reps van "c/lado".
+      if(_esInt) r = _intenFila(ej, savePrefix+'_'+it.idx, labelNum, _ncols, r);
       if(_paOn){
         const _it = _paSingle ? _pa.items[0] : _pa.items[_ln-1];
         if(_it){
@@ -3573,7 +3588,7 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
   const _tecLbl  = (_sisTipo && _TEC_APP[_sisTipo]) ? _TEC_APP[_sisTipo].lbl : '';
   const _stRaw   = _tecLbl || String(serieLbl).trim();
   const _bandaTxt = (!_stRaw || /simple|straight/i.test(_stRaw))
-    ? (_t('series_lbl')+' '+(_LANG==='en'?'STRAIGHT':'SIMPLE'))
+    ? (_inten ? (_LANG==='en'?'SETS':'SERIES') : _t('series_lbl')+' '+(_LANG==='en'?'STRAIGHT':'SIMPLE'))
     : _stRaw.toUpperCase();
   const efecSection = sEfec ? (
     '<div style="margin:16px 0 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.30);">'+
@@ -3581,7 +3596,6 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
       _seriesTable(sEfec, 'S', _sp+'_efec', uid, nApro, true)+
     '</div>'
   ) : '';
-  const intenSection = _inten ? _intenCard(ej, _sp+'_efec_'+(sEfec.length-1), nApro+sEfec.length) : '';
 
   // Sección de dropsets
   const _sisLbl = (_sisTipo && _TEC_APP[_sisTipo]) ? ('⚙ '+_TEC_APP[_sisTipo].ic+' '+_TEC_APP[_sisTipo].lbl.toUpperCase()) : _t('series_drop');
@@ -3600,7 +3614,7 @@ function _ejCard(ej, uid, ejLabel, grupo, serieLbl, defPausa) {
     return '<div class="prog-badge">📈 Próxima sesión: <strong>'+progData.sugerido+' kg</strong>'+(progData.fromHistory?' (historial)':' (estimado)')+'</div>';
   })();
 
-  const seriesTable = aproSection + ((_inten && sEfec.length===1) ? '' : efecSection) + intenSection + dropSection;   // progBadge (Próxima sesión) movido a Estadísticas
+  const seriesTable = aproSection + efecSection + dropSection;   // progBadge (Próxima sesión) movido a Estadísticas
 
   // ── EJERCICIO EN LA PAUSA (descanso activo · series con pausa combinadas) — Pro B (tarjeta oscura) ──
   const _pausaHTML = (() => {
