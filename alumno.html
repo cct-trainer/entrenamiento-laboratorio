@@ -616,12 +616,14 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 .par-tabs .par-st.on{color:#fff;}
 </style><style>/*INTENSIDAD>*//* ── Series de intensidad: mismos colores de la app, otro diseño ── */
 /* la última serie y sus pasos son un solo bloque dentro de la tabla */
-.serie-row.int-1>td{background:#e6f1fc!important;border-bottom:0!important}.serie-row.int-1>td:first-child{border-radius:11px 0 0 0!important}.serie-row.int-1>td:last-child{border-radius:0 11px 0 0!important}
-.serie-row.int-1.s-omitida>td{background:#fdecec!important}
-.s-num.med{border-color:#3A6EA5;color:#24507f;background:linear-gradient(90deg,#a9d4f7 50%,#fff 50%)}
-.int-al{font-size:9.5px;font-weight:800;color:#3A6EA5;line-height:1.1;margin-top:1px}html.light .int-al{color:#8cc3f2}
-.int-tr>td{padding:0;border:0;text-align:left}.int{margin-top:-6px;background:#e6f1fc;border-radius:0 0 11px 11px;border-bottom:3px solid #3A6EA5;color:#20242c;overflow:hidden}
-.int-h{padding:7px 12px 8px;background:linear-gradient(110deg,#a9d4f7 0%,#6fabdf 55%,#3A6EA5 130%);color:#0e2440}.int-h b{font-size:15px;font-weight:900;margin-right:8px}.int-h small{font-size:12px;font-weight:600}
+.serie-row.int-1>td,html.light .serie-row.int-1>td{background:#3A6EA5!important;border-bottom:0!important;color:#fff!important;box-shadow:1px 0 0 #3A6EA5}.serie-row.int-1>td:first-child{border-radius:11px 0 0 0!important}.serie-row.int-1>td:last-child{border-radius:0 11px 0 0!important;box-shadow:none!important}
+.serie-row.int-1 input,.serie-row.int-1 td div,.serie-row.int-1 .tmr,.serie-row.int-1 .s-del{color:#fff!important}.serie-row.int-1 .barra-bd{background:rgba(255,255,255,.18)!important}.serie-row.int-1 .barra-bd b{color:#d3f7df!important}
+.serie-row.int-1 .s-num,html.light .serie-row.int-1 .s-num{background:#fff;border-color:#fff;color:#2d5c90}.serie-row.int-1 .s-num.on,html.light .serie-row.int-1 .s-num.on{background:#16365c;color:#fff}
+.serie-row.int-1.s-omitida>td,html.light .serie-row.int-1.s-omitida>td{background:#a94442!important}
+.serie-row.int-1 .s-num.med,html.light .serie-row.int-1 .s-num.med{color:#16365c;background:linear-gradient(90deg,#a9d4f7 50%,#fff 50%)}
+.int-al{font-size:9.5px;font-weight:800;line-height:1.1;margin-top:1px}
+.int-tr>td{padding:0;border:0;text-align:left}.int{margin-top:-6px;background:#e6f1fc;border-radius:0 0 11px 11px;border:2px solid #2d5c90;border-top:0;border-bottom-width:4px;color:#20242c;overflow:hidden}
+.int-h{padding:7px 12px 8px;background:linear-gradient(180deg,#3A6EA5,#2d5c90);color:#fff}.int-h b{font-size:15px;font-weight:900;margin-right:8px}.int-h small{font-size:12px;font-weight:600}
 .int-b{padding:2px 8px 4px}.int-u{margin:8px 4px 0;font-size:12.5px;line-height:1.5;color:#3f4b61}
 .int-p{display:grid;grid-template-columns:40px minmax(0,1fr) 62px 62px;gap:6px;align-items:center;background:#fff;border:1.5px solid #d5e4f3;border-radius:12px;padding:9px 7px 9px 6px}
 .int-p.ac{border-color:#5b9bd8}.int-p.ok,.s-done+.int-tr .int-p{background:#dbe9f7;border-color:#3A6EA5}
@@ -633,8 +635,13 @@ html.light .scard table td { border-color: color-mix(in srgb, var(--gold) 15%, t
 .int details{border-top:1px solid #cfe0f1;margin-top:8px}.int summary{cursor:pointer;padding:12px 2px;font-size:13.5px;font-weight:800;color:#24507f}.int details p,.int details ol{margin:0 2px 12px;font-size:13.5px;line-height:1.5;color:#33445c}.int details ol{padding-left:20px}.int details li{margin-bottom:5px}
 .s-omitida+.int-tr .int-p{opacity:.45;text-decoration:line-through}
 /* tema claro de la app: las tablas van oscuras */
-html.light .serie-row.int-1>td{background:#10203a!important}html.light .serie-row.int-1.s-omitida>td{background:#3a1a1d!important}html.light .s-num.med{background:linear-gradient(90deg,#3A6EA5 50%,#14161a 50%);color:#fff}.osc .int{background:#10203a;color:#eef1f5}.osc .int-p{background:#0c1018;border-color:#24344f}.osc .int-p.ac{border-color:#5b9bd8}.osc .int-p.ok,.s-done+.int-tr.osc .int-p{background:#1a3150;border-color:#3A6EA5}.osc .int-u,.osc .int-t small,.osc .int-v small{color:#b4c0d3}.osc .int-f{background:#0c1018;color:#d5e2f3}.osc details{border-color:#24344f!important}.osc summary{color:#a9d4f7}.osc details p,.osc details ol{color:#d0d8e6}.osc .int-pa span{background:#0c1018;color:#a9d4f7}.osc .int-t a,.osc .int-v .tmr{color:#8cc3f2}
+.osc .int{background:#10203a;color:#eef1f5}.osc .int-p{background:#0c1018;border-color:#24344f}.osc .int-p.ac{border-color:#5b9bd8}.osc .int-p.ok,.s-done+.int-tr.osc .int-p{background:#1a3150;border-color:#3A6EA5}.osc .int-u,.osc .int-t small,.osc .int-v small{color:#b4c0d3}.osc .int-f{background:#0c1018;color:#d5e2f3}.osc details{border-color:#24344f!important}.osc summary{color:#a9d4f7}.osc details p,.osc details ol{color:#d0d8e6}.osc .int-pa span{background:#0c1018;color:#a9d4f7}.osc .int-t a,.osc .int-v .tmr{color:#8cc3f2}
 @media(max-width:359px){.int-p{grid-template-columns:36px minmax(0,1fr) 52px 50px;gap:4px}}
+
+/* esfuerzo de cada paso */
+.int-es{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:999px;background:var(--e);color:var(--et,#fff);font-size:11.5px;font-weight:800;line-height:1.25;white-space:nowrap}
+.int-u .int-es{margin:5px 0 7px}.int-t .int-es{padding:3px 8px;font-size:11px}
+.int-p.esf{border-color:var(--e);border-left-width:6px}.int-p.esf .int-k i{background:var(--e)!important;border-color:var(--e)!important;color:var(--et,#fff)!important}
 /*<INTENSIDAD*/</style>
 <script>/*INTENSIDAD>*/// ── SERIES DE INTENSIDAD · biblioteca compartida (Coach y App) ──
 // n nombre · r resumen · ob objetivo · fu fundamento · ej ejecución · fi cuándo terminar · av atención
@@ -688,6 +695,18 @@ const _INTEN_FR = {'Hipertrofia':'Muscle growth','Fuerza':'Strength','Potencia':
 const _intenCtx = {};
 function _intenOn(ej){ return !!(ej && ej.inten && _INTEN_TXT.es[ej.inten.sis] && Array.isArray(ej.inten.pasos) && ej.inten.pasos.length); }
 function _intenFr(x){ x=String(x==null?'':x); if(_LANG!=='en') return x; if(_INTEN_FR[x]) return _INTEN_FR[x]; const m=x.match(/^(.*?) (\d+)$/); return (m&&_INTEN_FR[m[1]])?_INTEN_FR[m[1]]+' '+m[2]:x; }
+// Esfuerzo de cada paso, de 1 a 10 (10 = no sale ninguna más). Sale de las repeticiones en reserva que pide el sistema: [primer paso, último paso]
+const _INTEN_ESF={drop:[9,10],rp:[9,10],myo:[8.5,10],clu:[7,8.5],top:[8.5,8],par:[9.5,10],fo:[10,10],ne:[9,9],iso:[9.5,10],su:[8.5,9],pre:[8.5,9.5],me:[9,10],le:[8.5,8.5],ola:[7.5,8.5],pau:[8.5,8.5],hp:[8.5,8.5],con:[7.5,6],exp:[5,5],den:[6,8]};
+const _INTEN_ESCALAS={
+  azul:[[6,'#a9d4f7','#0e2440'],[7,'#7db9ea','#0e2440'],[8,'#5b9bd8','#0e2440'],[8.5,'#3A6EA5'],[9,'#2d5c90'],[9.5,'#1d4474'],[10,'#0f2a4d']],
+  violeta:[[6,'#a9d4f7','#0e2440'],[7,'#6fabdf','#0e2440'],[8,'#3A6EA5'],[8.5,'#3f58ad'],[9,'#4f47b3'],[9.5,'#7b35b0'],[10,'#ad1f74']],
+  termo:[[6,'#3b8f5a'],[7,'#7d9a26'],[8,'#e2b11c','#2a2004'],[8.5,'#e2951c','#2a1a04'],[9,'#d96a1a'],[9.5,'#c9441f'],[10,'#a81c2c']]};
+let _INTEN_ESCALA='';
+function _intenEsf(sis,i,n){
+  const R=_INTEN_ESF[sis], E=_INTEN_ESCALAS[_INTEN_ESCALA]; if(!R||!E) return null;
+  const v=Math.round((R[0]+(n>1?(R[1]-R[0])*i/(n-1):0))*2)/2, c=E.find(function(x){return v<=x[0];})||E[E.length-1];
+  return {st:'--e:'+c[1]+';--et:'+(c[2]||'#fff'), tx:'<span class="int-es" style="--e:'+c[1]+';--et:'+(c[2]||'#fff')+'">'+(_LANG==='en'?'Effort '+v:'Esfuerzo '+String(v).replace('.',','))+(i?'':(_LANG==='en'?' of 10':' de 10'))+'</span>'};
+}
 function _intenHTML(sp){
   const c=_intenCtx[sp]; if(!c) return '';
   const I=c.ej.inten, en=_LANG==='en', T=(_INTEN_TXT[en?'en':'es'])[I.sis], P=I.pasos, uni=_esUnilateralEj(c.ej), cu=_esMancuernaEj(c.ej)&&c.ej.mancUna!==true;
@@ -703,9 +722,10 @@ function _intenHTML(sp){
     const seg=_segDe(p.r), tid=sp+'_i'+i, num=/^[\d.,\s]+$/.test(String(p.w||''))||!p.w;
     const lib=(i&&typeof _bibFind==='function')?_bibFind(p.t):null, yt=(lib&&lib.video)?_ytId(lib.video):'';
     const nom=(lib&&en&&lib.nombreIngles)?lib.nombreIngles:_intenFr(p.t);
-    filas+='<div class="int-p'+(i<paso?' ok':(i===paso?' ac':''))+'">'
-      +'<button type="button" class="int-k" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')" aria-label="'+(en?'Step':'Paso')+' '+(i+1)+'"><i>'+(i+1)+'</i></button>'
-      +'<div class="int-t" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')"><b>'+esc(nom)+'</b><small>'+esc(_intenFr(p.d))+'</small>'+(yt?'<a onclick="event.stopPropagation();_playPausa(\''+yt+'\')">'+(en?'Watch video':'Ver video')+'</a>':'')+'</div>'
+    const ef=_intenEsf(I.sis,i,P.length);
+    filas+='<div class="int-p'+(ef?' esf':'')+(i<paso?' ok':(i===paso?' ac':''))+'"'+(ef?' style="'+ef.st+'"':'')+'>'
+      +'<button type="button" class="int-k" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')" aria-label="'+(en?'Step':'Paso')+' '+(i+1)+'"><i>'+(ef&&i<paso?'✓':(i+1))+'</i></button>'
+      +'<div class="int-t" onclick="event.stopPropagation();_intenPaso(\''+sp+'\','+i+')"><b>'+esc(nom)+'</b><small>'+esc(_intenFr(p.d))+'</small>'+(ef?ef.tx:'')+(yt?'<a onclick="event.stopPropagation();_playPausa(\''+yt+'\')">'+(en?'Watch video':'Ver video')+'</a>':'')+'</div>'
       +'<div class="int-v">'+(seg?'<span class="tmr" id="tmr_'+tid+'" data-total="'+seg+'" onclick="event.stopPropagation();_tmrTap(\''+tid+'\')">'+esc(p.r)+'</span><small>'+(en?'time':'tiempo')+'</small>':inp(i,'r',p.r)+'<small>'+(uni?(en?'reps/side':'reps c/lado'):'reps')+'</small>')+'</div>'
       +'<div class="int-v">'+(num?inp(i,'w',p.w)+'<small>'+U+(cu&&(i===0||!lib)?' c/u':'')+'</small>':'<em>'+esc(p.w)+'</em>')+'</div></div>';
   });
@@ -713,14 +733,14 @@ function _intenHTML(sp){
   const fin=done?('<b>'+(en?'Set complete.':'Serie completa.')+'</b> '+(en?'Now rest':'Ahora descansá')+' '+_fmtPausa(I.desc||120)+'.'):('<b>'+(en?'When to stop:':'Cuándo terminar:')+'</b> '+T.fi);
   const p1=esc(_intenFr(P[0].t))+(P[0].d?': '+esc(_intenFr(P[0].d)).replace(/^./,function(x){return x.toLowerCase();}):'');
   return '<div class="int-h"><b>'+T.n+'</b><small>'+T.r+'</small></div>'
-    +'<div class="int-b"><p class="int-u">'+(P.length>1?(en?'Tap <b>S'+c.num+'</b> when you finish the first part and keep going below.':'Tocá <b>S'+c.num+'</b> al terminar la primera parte y seguí con lo de abajo.'):(en?'Tap <b>S'+c.num+'</b> when you finish.':'Tocá <b>S'+c.num+'</b> cuando la terminás.'))+'<br><b>'+p1+'</b></p>'
+    +'<div class="int-b"><p class="int-u">'+(P.length>1?(en?'Tap <b>'+c.let+c.num+'</b> when you finish the first part and keep going below.':'Tocá <b>'+c.let+c.num+'</b> al terminar la primera parte y seguí con lo de abajo.'):(en?'Tap <b>'+c.let+c.num+'</b> when you finish.':'Tocá <b>'+c.let+c.num+'</b> cuando la terminás.'))+'<br><b>'+p1+'</b>'+(function(e){return e?'<br>'+e.tx:'';})(_intenEsf(I.sis,0,P.length))+'</p>'
     +filas+'<p class="int-f">'+fin+'</p>'+(T.av?'<p class="int-f"><b>'+(en?'Important:':'Atención:')+'</b> '+T.av+'</p>':'')+(I.nota?'<p class="int-f"><b>'+(en?'Christian says:':'Christian te dice:')+'</b> '+esc(I.nota)+'</p>':'')
     +det(en?'How to do it and why':'Cómo se hace y para qué sirve','<ol>'+T.ej.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol><p>'+(I.obj?'<b>'+_intenFr(I.obj)+'.</b> ':'')+T.ob+'</p><p>'+T.fu+'</p>')+'</div>';
 }
 // Datos de la fila: los del paso 1, con el descanso que va al terminar toda la serie
 function _intenSerie(ej,s){ const I=ej.inten,P=I.pasos[0]; return Object.assign({},s,{reps:P.r||s.reps,peso:P.w||s.peso,pausa:(parseInt(I.desc)||120)+' seg'}); }
 function _intenFila(ej, sp, num, cols, fila){
-  _intenCtx[sp]={ej:ej,num:num};
+  _intenCtx[sp]={ej:ej,num:num,let:window._circLblOn?'V':'S'};
   const I=ej.inten, pz='>'+_fmtPausa((parseInt(I.desc)||120)+' seg')+'</td>';
   if((parseInt(_getEdit(sp,'_paso'))||0)>0) fila=fila.replace('class="s-num"','class="s-num med"');
   if(I.pasos.length>1) fila=fila.replace(pz, pz.replace('</td>','<div class="int-al">'+(_LANG==='en'?'at the end':'al final')+'</div></td>'));
@@ -1328,8 +1348,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261224091942 por un timestamp en cada deploy
-const _APP_VERSION = '20261224091942';
+// deploy.bat reemplaza 20261224093838 por un timestamp en cada deploy
+const _APP_VERSION = '20261224093838';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
