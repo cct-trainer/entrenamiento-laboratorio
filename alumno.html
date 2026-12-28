@@ -832,18 +832,15 @@ function app(){
 window.addEventListener('load',()=>{ if(typeof window.openPerfilAlumno==='function') coach(); else if(typeof window._aevTabs==='function') app(); });
 })();
 /*<EQUIPAMIENTO*/</script>
-<style>/*SIMULADOR>*/#sim-en{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:14px 15px;background:var(--card,#12142a);border:1px solid var(--border,#2d3557);border-radius:14px;color:var(--text,#fff);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}#sim-en svg,.sim-ch svg{flex:none;fill:none;stroke:#8fb3e6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#sim-en svg{width:28px;height:28px}#sim-en .fl{width:19px;height:19px}#sim-en span{flex:1;min-width:0}#sim-en b{display:block;font-size:16px;font-weight:700;line-height:1.3}#sim-en small{display:block;font-size:13.5px;line-height:1.4;color:#a9b4d0;margin-top:2px}html.light #sim-en svg{stroke:#3A6EA5}html.light #sim-en small{color:#4c5d7c}.sim-ch{position:absolute;z-index:2;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(11,14,30,.8);color:#fff;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}.sim-ch svg{width:21px;height:21px;stroke:#9cc7ff}#sim-ov{position:fixed;inset:0;z-index:100001;background:#121a30}#sim-ov iframe{display:block;width:100%;height:100%;border:0}
+<style>/*SIMULADOR>*/#nb-sim svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.cinco .nb{flex:1 1 auto;min-width:0;padding-left:2px;padding-right:2px;letter-spacing:.3px}.cinco .nb span{white-space:nowrap}#sim-ov{position:fixed;inset:0;z-index:100001;background:#121a30}#sim-ov iframe{display:block;width:100%;height:100%;border:0}
 /*<SIMULADOR*/</style>
-<script>/*SIMULADOR>*/// ── SIMULADOR DE EJERCICIOS: una sola entrada, al principio de la rutina. El simulador vive en el hosting. ──
+<script>/*SIMULADOR>*/// ── SIMULADOR DE EJERCICIOS: entrada en la barra de abajo. El simulador vive en el hosting. ──
 let _simFoco=null;
 const _SIM_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.2" r="2.2"/><path d="M4 9.5h16M12.5 8.500l-2.700 5.200 5 1.800-1 5.500M9.800 13.700l-1.300 1.800M4 7.500v4M20 7.500v4"/></svg>';
-function _simEntrada(){ const t=document.getElementById('tab-rutina'); if(!t) return; const en=typeof _LANG!=='undefined'&&_LANG==='en', dentro=typeof _diaIdx!=='undefined'&&_diaIdx!==null; let b=document.getElementById('sim-en');
-  // En Rutina: un renglón igual a los demás cuadros
-  if(!b){ b=document.createElement('button'); b.id='sim-en'; b.type='button'; b.onclick=()=>_simAbrir(); const a=document.getElementById('aviso-banner'); if(a&&a.parentNode===t) t.insertBefore(b,a.nextSibling); else t.insertBefore(b,t.firstChild); }
-  if(b.lang!==(en?'en':'es')){ b.lang=en?'en':'es'; b.innerHTML=_SIM_IC+'<span><b>'+(en?'Exercise simulator':'Simulador de ejercicios')+'</b><small>'+(en?'Not sure about an exercise, or want to know how it works? Open the simulator.':'Si no entendés un ejercicio o querés saber cómo trabaja, entrá al simulador.')+'</small></span><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; }
-  b.style.display=dentro?'none':'';
-  // Dentro de la sesión: un botón chico sobre la foto
-  const f=dentro&&[...document.querySelectorAll('#sesion-ctn > div')].find(d=>d.style.height==='220px'); if(f&&!f.querySelector('.sim-ch')){ const c=document.createElement('button'); c.type='button'; c.className='sim-ch'; c.innerHTML=_SIM_IC+(en?'Simulator':'Simulador'); c.onclick=e=>{ e.stopPropagation(); _simAbrir(); }; f.appendChild(c); } }
+function _simEntrada(){ const t=document.getElementById('tab-rutina'); if(!t) return; const en=typeof _LANG!=='undefined'&&_LANG==='en';
+  // En la barra de abajo, entre Ciclo y Complementos
+  let b=document.getElementById('nb-sim'); const cp=document.getElementById('nb-cargas'); if(!b&&cp){ b=document.createElement('button'); b.className='nb'; b.id='nb-sim'; b.type='button'; b.innerHTML=_SIM_IC+'<span></span>'; b.onclick=()=>_simAbrir(); cp.parentNode.insertBefore(b,cp); cp.parentNode.classList.add('cinco'); }
+  if(b){ b.lastChild.textContent=en?'SIMULATOR':'SIMULADOR'; } }
 function _simAbrir(k){
   const P=/(^|\.)entrenadorcattaneo\.com$|^localhost$/.test(location.hostname), u=(P?'':'https://app.entrenadorcattaneo.com/')+'simulador.html?app=1&l='+(typeof _LANG!=='undefined'&&_LANG==='en'?'en':'es')+(k?'#'+k:'');
   if(!P&&!window.CC_SIM_SRC){ window.open(u,'_blank'); return; } // desde el link viejo se abre aparte
@@ -1438,8 +1435,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261228175911 por un timestamp en cada deploy
-const _APP_VERSION = '20261228175911';
+// deploy.bat reemplaza 20261228180807 por un timestamp en cada deploy
+const _APP_VERSION = '20261228180807';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
