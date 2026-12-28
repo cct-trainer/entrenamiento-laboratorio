@@ -836,11 +836,12 @@ window.addEventListener('load',()=>{ if(typeof window.openPerfilAlumno==='functi
 /*<SIMULADOR*/</style>
 <script>/*SIMULADOR>*/// ── SIMULADOR DE EJERCICIOS: una sola entrada, al principio de la rutina. El simulador vive en el hosting. ──
 let _simFoco=null;
-function _simEntrada(){ const t=document.getElementById('tab-rutina'); if(!t) return; let b=document.getElementById('sim-en'); if(typeof _LANG!=='undefined'&&_LANG==='en'){ if(b) b.remove(); return; }
-  if(!b){ b=document.createElement('button'); b.id='sim-en'; b.type='button'; b.innerHTML='<span class="im" aria-hidden="true"></span><span class="tx"><b>Simulador de ejercicios</b><small>Si no entendés un ejercicio o querés saber cómo trabaja, entrá al simulador.</small></span><i aria-hidden="true">›</i>'; b.onclick=()=>_simAbrir(); const a=document.getElementById('aviso-banner'); if(a&&a.parentNode===t) t.insertBefore(b,a.nextSibling); else t.insertBefore(b,t.firstChild); }
+function _simEntrada(){ const t=document.getElementById('tab-rutina'); if(!t) return; const en=typeof _LANG!=='undefined'&&_LANG==='en'; let b=document.getElementById('sim-en');
+  if(!b){ b=document.createElement('button'); b.id='sim-en'; b.type='button'; b.onclick=()=>_simAbrir(); const a=document.getElementById('aviso-banner'); if(a&&a.parentNode===t) t.insertBefore(b,a.nextSibling); else t.insertBefore(b,t.firstChild); }
+  if(b.lang!==(en?'en':'es')){ b.lang=en?'en':'es'; b.innerHTML='<span class="im" aria-hidden="true"></span><span class="tx"><b>'+(en?'Exercise simulator':'Simulador de ejercicios')+'</b><small>'+(en?'Not sure about an exercise, or want to know how it works? Open the simulator.':'Si no entendés un ejercicio o querés saber cómo trabaja, entrá al simulador.')+'</small></span><i aria-hidden="true">›</i>'; }
   b.classList.toggle('chico',typeof _diaIdx!=='undefined'&&_diaIdx!==null); }
 function _simAbrir(k){
-  const P=/(^|\.)entrenadorcattaneo\.com$|^localhost$/.test(location.hostname), u=(P?'':'https://app.entrenadorcattaneo.com/')+'simulador.html?app=1'+(k?'#'+k:'');
+  const P=/(^|\.)entrenadorcattaneo\.com$|^localhost$/.test(location.hostname), u=(P?'':'https://app.entrenadorcattaneo.com/')+'simulador.html?app=1&l='+(typeof _LANG!=='undefined'&&_LANG==='en'?'en':'es')+(k?'#'+k:'');
   if(!P&&!window.CC_SIM_SRC){ window.open(u,'_blank'); return; } // desde el link viejo se abre aparte
   _simCerrar(); _simFoco=document.activeElement; const o=document.createElement('div'); o.id='sim-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Simulador de ejercicios');
   const f=document.createElement('iframe'); f.title='Simulador de ejercicios'; if(window.CC_SIM_SRC) f.srcdoc=window.CC_SIM_SRC.replace('window.CC_SIM=0','window.CC_SIM="lista"'); else f.src=u; o.appendChild(f); document.body.appendChild(o); document.documentElement.style.overflow='hidden'; try{ history.pushState({sim:1},''); }catch(e){} f.onload=()=>f.focus();
@@ -1433,8 +1434,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261228161720 por un timestamp en cada deploy
-const _APP_VERSION = '20261228161720';
+// deploy.bat reemplaza 20261228163150 por un timestamp en cada deploy
+const _APP_VERSION = '20261228163150';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
