@@ -842,7 +842,7 @@ function _simEntrada(){ const t=document.getElementById('tab-rutina'); if(!t) re
   let b=document.getElementById('nb-sim'); const cp=document.getElementById('nb-cargas'); if(!b&&cp){ b=document.createElement('button'); b.className='nb'; b.id='nb-sim'; b.type='button'; b.innerHTML=_SIM_IC+'<span></span>'; b.onclick=()=>_simAbrir(); cp.parentNode.insertBefore(b,cp); cp.parentNode.classList.add('cinco'); }
   if(b){ b.lastChild.textContent=en?'SIMULATOR':'SIMULADOR'; } }
 function _simAbrir(k){
-  const P=/(^|\.)entrenadorcattaneo\.com$|^localhost$/.test(location.hostname), u=(P?'':'https://app.entrenadorcattaneo.com/')+'simulador.html?app=1&l='+(typeof _LANG!=='undefined'&&_LANG==='en'?'en':'es')+(k?'#'+k:'');
+  const P=/(^|\.)entrenadorcattaneo\.com$|^localhost$/.test(location.hostname), u=(P?'':'https://app.entrenadorcattaneo.com/')+'simulador.html?app=1&v=937e2b5d&l='+(typeof _LANG!=='undefined'&&_LANG==='en'?'en':'es')+(k?'#'+k:'');
   if(!P&&!window.CC_SIM_SRC){ window.open(u,'_blank'); return; } // desde el link viejo se abre aparte
   _simCerrar(); _simFoco=document.activeElement; const o=document.createElement('div'); o.id='sim-ov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Simulador de ejercicios');
   const f=document.createElement('iframe'); f.title='Simulador de ejercicios'; if(window.CC_SIM_SRC) f.srcdoc=window.CC_SIM_SRC.replace('window.CC_SIM=0','window.CC_SIM="lista"'); else f.src=u; o.appendChild(f); document.body.appendChild(o); document.documentElement.style.overflow='hidden'; try{ history.pushState({sim:1},''); }catch(e){} f.onload=()=>f.focus();
@@ -1435,8 +1435,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261228180807 por un timestamp en cada deploy
-const _APP_VERSION = '20261228180807';
+// deploy.bat reemplaza 20261229000002 por un timestamp en cada deploy
+const _APP_VERSION = '20261229000002';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -8938,12 +8938,40 @@ function _sesImgDefault(){
   return (s.startsWith('f') || s.startsWith('muj')) ? _SES_IMG_MUJER : _SES_IMG_HOMBRE;
 }
 // Imagen automática según el grupo muscular principal de la sesión
+// Fotos del personaje. Cuando esté la de cada grupo, se cambia acá su nombre (dia-gluteos.jpg, dia-espalda.jpg…)
+const _DIA_IMG = 'dia-piernas.jpg';
 const _MUS_IMG = {
-  gluteos:'gluteos.png', femorales:'femorales.jpg', piernas:'PIERNAS.png', espalda:'espalda.jpg',
-  pecho:'pecho.jpg', hombros:'hombros.jpg', brazos:'tren_superior.png',
-  core:'fullbody.jpg', fullbody:'fullbody.jpg'
+  gluteos:'dia-gluteos.jpg', femorales:'dia-femorales-gluteos.jpg', piernas:'dia-piernas.jpg', espalda:'dia-espalda-brazos.jpg',
+  pecho:'dia-pecho-triceps.jpg', hombros:'dia-hombros-piernas.jpg', brazos:'dia-espalda-brazos.jpg',
+  core:'dia-espalda-brazos.jpg', fullbody:'dia-fullbody.jpg'
 };
+// Días compartidos: qué grupos muestra cada foto. Se elige la que más se parece al nombre del día.
+const _DIAS_FOTO = [
+  ['dia-femorales-gluteos.jpg', ['femorales','gluteos']],
+  ['dia-piernas.jpg', ['piernas','femorales']],
+  ['dia-gluteos.jpg', ['gluteos']],
+  ['dia-pecho-triceps.jpg', ['pecho','triceps']],
+  ['dia-espalda-brazos.jpg', ['espalda','biceps','core']],
+  ['dia-hombros-piernas.jpg', ['hombros','piernas']],
+  ['dia-gluteos-pecho.jpg', ['gluteos','pecho']],
+  ['dia-espalda-piernas.jpg', ['espalda','piernas','femorales']]
+];
+function _imgDiaPorNombre(nombre){
+  const n = String(nombre||'').toLowerCase();
+  if(/\b(en|de) casa\b|\bhome\b/.test(n)) return 'dia-casa.jpg';
+  if(/full ?body|cuerpo completo|total body/.test(n)) return 'dia-fullbody.jpg';
+  const R = [['femorales',/isqui|femoral|peso muerto|cadena posterior|hamstring/],['gluteos',/gl[uú]te|hip thrust|(empuje|impulso) de cadera|abducci/],['pecho',/pecho|pectoral|press de banca|\bchest|empuje(?! de cadera)/],['espalda',/espalda|dorsal|jal[oó]n|dominad|\bremo|tir[oó]n|tracci|\bback\b/],['hombros',/hombro|deltoid|press militar|shoulder/],['biceps',/\bb[ií]ceps|brazo|\barms?\b/],['triceps',/\btr[ií]ceps/],['piernas',/cu[aá]driceps|sentadilla|\bpierna|tren inferior|pantorrilla|\blegs?\b/],['core',/\bcore|abdom|zona media/]];
+  const G = R.map(r=>[r[0],n.search(r[1])]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  if(!G.length) return '';
+  let mejor='', p=0;
+  _DIAS_FOTO.forEach(f=>{ const c=G.filter(g=>f[1].includes(g)).length, x=c/(G.length+f[1].length-c)+(f[1].includes(G[0])?.12:0); if(c&&x>p){ p=x; mejor=f[0]; } });
+  const arriba=G.some(g=>/pecho|espalda|hombros|biceps|triceps/.test(g)), abajo=G.some(g=>/piernas|gluteos|femorales/.test(g));
+  return arriba && abajo && G.length>2 && p<.6 ? 'dia-fullbody.jpg' : mejor;
+}
+// Una foto vieja de la lista, guardada en la sesión, pasa a la nueva. Una propia del coach se respeta.
+const _imgVieja = u => { const k = {'gluteos.png':'gluteos','femorales.jpg':'femorales','PIERNAS.png':'piernas','espalda.jpg':'espalda','pecho.jpg':'pecho','hombros.jpg':'hombros','tren_superior.png':'brazos','fullbody.jpg':'fullbody','ses-portada.jpg':'fullbody'}[String(u||'').split('/').pop()]; return k ? _MUS_IMG[k] : u; };
 function _imgMusculoSes(ses){
+  const _porNombre = _imgDiaPorNombre(ses&&ses.nombre); if(_porNombre) return _porNombre;
   const nom = ((ses&&ses.nombre||'')+' '+(ses&&ses.objetivo||'')).toLowerCase();
   const ejTxt = ((ses&&ses.bloques)||[]).map(b=>
     ((b.ejercicios||[]).map(e=>e.nombre||'').join(' '))).join(' ').toLowerCase();
@@ -10272,7 +10300,9 @@ function renderSesion() {
     return;
   }
 
-  const _sesImg = String((ses.imagenCat && _MUS_IMG[ses.imagenCat]) || ses.imagen || _imgMusculoSes(ses) || _sesImgDefault()).replace(/'/g,'%27');
+  const _lugSes = String(ses.lugar||'').toLowerCase(), _enCasa = (hasGym && hasCasa) ? _diaModTab===1 : (/casa|home/.test(_lugSes) || (!/gym|gimnasio/.test(_lugSes) && hasCasa && !hasGym));
+  const _propia = ses.imagen && _imgVieja(ses.imagen)===ses.imagen;
+  const _sesImg = String((_enCasa && !_propia && 'dia-casa.jpg') || (ses.imagenCat && _MUS_IMG[ses.imagenCat]) || _imgVieja(ses.imagen) || _imgMusculoSes(ses) || _DIA_IMG).replace(/'/g,'%27');
   // Objetivo de la semana (lo escribe el coach) — se imprime arriba de las sesiones
   const _objSem = String(sem?.objetivo||'').trim();
   const _objCard = _objSem ? (
@@ -10392,7 +10422,7 @@ function renderSesion() {
 
   ctn.innerHTML= back + vistaTabs + tabs + _faseCintaHTML() +
     // Foto limpia arriba (con un pequeño degradado final hacia el rectángulo)
-    '<div style="position:relative;height:220px;margin:0 -16px;background:#0a0a12 url(\''+_sesImg+'\') center/cover no-repeat;">'+
+    '<div style="position:relative;height:220px;margin:0 -16px;background:#0a0a12 url(\''+_sesImg+'\') center 15%/cover no-repeat;">'+
       '<div style="position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom, transparent, var(--ses-panel));"></div>'+
     '</div>'+
     // Rectángulo de fondo (gris topo / tiza) con todo el contenido de la sesión
