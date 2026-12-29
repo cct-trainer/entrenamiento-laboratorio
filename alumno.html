@@ -851,7 +851,22 @@ function _simCerrar(){ const o=document.getElementById('sim-ov'); if(!o) return;
 window.addEventListener('popstate',()=>{ if(!(history.state&&history.state.sim)) _simCerrar(); });
 window.addEventListener('message',e=>{ const f=document.querySelector('#sim-ov iframe'); if(!f||e.source!==f.contentWindow||e.data!=='cc-sim-cerrar') return; _simCerrar(); if(history.state&&history.state.sim) history.back(); });
 window.addEventListener('load',()=>{ ['renderRutina','renderSesion'].forEach(n=>{ const g=window[n]; if(typeof g==='function') window[n]=function(){ const r=g.apply(this,arguments); try{ _simEntrada(); }catch(e){} return r; }; }); _simEntrada(); });
-/*<SIMULADOR*/</script></head>
+/*<SIMULADOR*/</script>
+<script>/*IDEAL>*/// ── LO QUE QUIERO LOGRAR: tarjeta en el perfil del alumno. La página vive en el hosting; solo el Coach lee lo que manda. ──
+(function(){
+const P=/(^|\.)entrenadorcattaneo\.com$|^localhost$/.test(location.hostname), en=()=>typeof _LANG!=='undefined'&&_LANG==='en'; let foco=null;
+function cerrar(){ const o=document.getElementById('cc-id-o'); if(!o) return; o.remove(); document.documentElement.style.overflow=''; if(foco&&foco.isConnected) foco.focus({preventScroll:true}); }
+function abrir(){ const f=(typeof _data!=='undefined'&&_data&&_data.perfil)||{}, n=String(f.nombre||'').trim().split(/\s+/)[0]||'', s=/^(fem|muj)/i.test(f.sexo||'')?'m':/^(mas|hom)/i.test(f.sexo||'')?'h':'', u=(P?'':'https://app.entrenadorcattaneo.com/')+'ideal.html?a='+encodeURIComponent(_alumnoId)+'&l='+(en()?'en':'es')+'&v=1717b6ca'+(P?'&app=1':'')+'#n='+encodeURIComponent(n)+'&s='+s;
+  if(!P){ window.open(u,'_blank'); return; } // desde el link viejo se abre aparte
+  cerrar(); foco=document.activeElement; const o=document.createElement('div'); o.id='cc-id-o'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label',en()?'What I want to achieve':'Lo que quiero lograr'); o.style.cssText='position:fixed;inset:0;z-index:100001;background:#0d1325';
+  const i=document.createElement('iframe'); i.title=en()?'What I want to achieve':'Lo que quiero lograr'; i.style.cssText='display:block;width:100%;height:100%;border:0'; i.src=u; o.appendChild(i); document.body.appendChild(o); document.documentElement.style.overflow='hidden'; try{ history.pushState({ideal:1},''); }catch(e){} i.onload=()=>i.focus(); }
+window.addEventListener('popstate',()=>{ if(!(history.state&&history.state.ideal)) cerrar(); });
+window.addEventListener('message',e=>{ const f=document.querySelector('#cc-id-o iframe'); if(!f||e.source!==f.contentWindow||!e.data||e.data.cc!=='ideal') return; cerrar(); if(history.state&&history.state.ideal) history.back(); });
+function tarjeta(){ const c=document.getElementById('evol-body'); if(!c||typeof _alumnoId==='undefined'||!_alumnoId) return; const v=document.getElementById('cc-id-b'); if(v) v.remove(); const b=document.createElement('button'); b.type='button'; b.id='cc-id-b'; b.style.cssText='display:block;width:100%;text-align:left;border:1px solid rgba(130,160,220,.35);border-radius:16px;padding:18px;margin:0 0 16px;color:#fff;font-family:inherit;cursor:pointer;background:#1a2647';
+  b.innerHTML='<b style="display:block;font-size:18px;font-weight:800;line-height:1.2">'+(en()?'Tell me what you want to achieve':'Contame qué querés lograr')+'</b><span style="display:block;font-size:14px;line-height:1.45;color:#d3dcf0;margin-top:6px">'+(en()?'Tap the body and mark what you want to improve. Only Christian can see it.':'Tocá el cuerpo y marcá lo que querés mejorar. Solo lo ve Christian.')+'</span><i style="display:inline-block;font-style:normal;font-weight:800;font-size:14.5px;background:#3A6EA5;border-radius:999px;padding:9px 18px;margin-top:13px">'+(en()?'Start':'Empezar')+'</i>'; b.onclick=abrir; c.insertBefore(b,c.firstChild); }
+window.addEventListener('load',()=>{ const g=window._aevTabs; if(typeof g!=='function') return; window._aevTabs=function(){ const r=g.apply(this,arguments); try{ tarjeta(); }catch(e){ console.warn('ideal:',e); } return r; }; });
+})();
+/*<IDEAL*/</script></head>
 <body>
 
 <script>
@@ -1435,18 +1450,18 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261229001312 por un timestamp en cada deploy
-const _APP_VERSION = '20261229001312';
+// deploy.bat reemplaza 20261229104412 por un timestamp en cada deploy
+const _APP_VERSION = '20261229104412';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
-  if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
+  // Recarga una vez por cada versión nueva (antes era una sola vez por apertura y podía quedar una vieja)
   try {
     const r = await fetch(location.pathname + '?_nocache=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     const t = await r.text();
     const m = t.match(new RegExp("_APP_VERSION\\s*=\\s*'([^']+)'"));
-    if (m && m[1] !== _APP_VERSION) {
-      sessionStorage.setItem('SOCC_VER_RELOADED', '1');
+    if (m && m[1] !== _APP_VERSION && sessionStorage.getItem('SOCC_VER_RELOADED') !== m[1]) {
+      sessionStorage.setItem('SOCC_VER_RELOADED', m[1]);
       const u = new URL(location.href);
       u.searchParams.set('v', m[1]);
       location.replace(u.toString());
@@ -8969,6 +8984,27 @@ function _imgDiaPorNombre(nombre){
 }
 // Una foto vieja de la lista, guardada en la sesión, pasa a la nueva. Una propia del coach se respeta.
 const _imgVieja = u => { const k = {'gluteos.png':'gluteos','femorales.jpg':'femorales','PIERNAS.png':'piernas','espalda.jpg':'espalda','pecho.jpg':'pecho','hombros.jpg':'hombros','tren_superior.png':'brazos','fullbody.jpg':'fullbody','ses-portada.jpg':'fullbody'}[String(u||'').split('/').pop()]; return k ? _MUS_IMG[k] : u; };
+// ── Una foto distinta para cada día de la semana. Mira el nombre y los ejercicios de cada día y reparte sin repetir. ──
+const _GRUPO_EJ = [['femorales',/femoral|isqui|n[oó]rdic|peso muerto|rumano|good ?morning|hamstring|leg curl|deadlift/],['gluteos',/gl[uú]te|hip thrust|puente|patada|abduc|kickback/],['triceps',/tr[ií]ceps|franc[eé]s|rompecr|press cerrado|fondos|pushdown/],['hombros',/hombro|arnold|militar|elevaci[oó]n(es)? (lateral|frontal)|vuelo|p[aá]jaro|face ?pull|shoulder|lateral raise|deltoid|rear delt/],['espalda',/jal[oó]n|dominad|remo|pull ?over|pull ?up|chin ?up|pulldown|\brow\b|dorsal|espalda/],['pecho',/pecho|banca|press inclinado|press plano|apertura|pec ?deck|contractora|cruce|crossover|flexi[oó]n(es)? de brazo|push ?up|bench|chest/],['biceps',/b[ií]ceps|\bcurl/],['core',/crunch|plancha|abdom|pallof|core|dead bug|bicho|rueda|plank/],['piernas',/sentadilla|prensa|zancada|estocada|b[uú]lgara|hack|cu[aá]driceps|extensi[oó]n de (pierna|rodilla)|gemelo|pantorrilla|step|split|squat|lunge|leg press/]];
+function _puntosFoto(ses){
+  const w={}; let tot=0, pos=0;
+  ((ses&&ses.bloques)||[]).forEach(b=>((b&&b.ejercicios)||[]).forEach(e=>{ const n=String(e&&e.nombre||'').toLowerCase(); if(!n || /cardio|movilidad|calenta|estira|back-?off|respira/.test(n)) return; const g=_GRUPO_EJ.find(r=>r[1].test(n)); if(!g) return; const p=1/(1+.22*pos++); w[g[0]]=(w[g[0]]||0)+p; tot+=p; }));
+  const porNombre=_imgDiaPorNombre(ses&&ses.nombre), ab=(w.piernas||0)+(w.gluteos||0)+(w.femorales||0), P={};
+  _DIAS_FOTO.forEach(f=>{ P[f[0]]=tot?f[1].reduce((s,g)=>s+(w[g]||0),0)/tot:0; });
+  P['dia-fullbody.jpg']=tot&&ab>0&&ab<tot?.42:.12; P['dia-casa.jpg']=-9;
+  if(porNombre) P[porNombre]=(P[porNombre]||0)+(porNombre==='dia-fullbody.jpg'?.3:1);
+  const cat=ses&&ses.imagenCat&&_MUS_IMG[ses.imagenCat]; if(cat) P[cat]=(P[cat]||0)+.8;
+  if(/casa|home/i.test(String(ses&&ses.lugar||''))||porNombre==='dia-casa.jpg') P['dia-casa.jpg']=3;
+  return P;
+}
+function _fotosSemana(sem){
+  const D=[];
+  const dias=(sem&&sem.dias)||{};
+  Object.keys(dias).sort((a,b)=>a-b).slice(0,8).forEach(i=>{ const dia=dias[i], f=(Array.isArray(dia)?dia:dia?Object.values(dia):[]).filter(s=>s&&s.tipoSesion!=='running'), gy=f[0]&&f[0].bloques&&f[0].bloques.length?f[0]:null, ca=f[1]&&f[1].bloques&&f[1].bloques.length?f[1]:null, s=gy||ca; if(!s||(s.imagen&&_imgVieja(s.imagen)===s.imagen)) return; const P=_puntosFoto(s); if(!gy) P['dia-casa.jpg']=3; D.push([i,P]); });
+  const F=_DIAS_FOTO.map(x=>x[0]).concat('dia-fullbody.jpg','dia-casa.jpg'); let mejor=-1e9, sol=[];
+  (function va(k,usadas,suma,sel){ if(k===D.length||usadas.length===F.length){ if(suma>mejor+1e-9){ mejor=suma; sol=sel; } return; } F.forEach(f=>{ if(!usadas.includes(f)) va(k+1,usadas.concat(f),suma+D[k][1][f],sel.concat(f)); }); })(0,[],0,[]);
+  const R={}; D.forEach((d,k)=>{ R[d[0]]=sol[k]; }); return R;
+}
 function _imgMusculoSes(ses){
   const _porNombre = _imgDiaPorNombre(ses&&ses.nombre); if(_porNombre) return _porNombre;
   const nom = ((ses&&ses.nombre||'')+' '+(ses&&ses.objetivo||'')).toLowerCase();
@@ -10298,7 +10334,7 @@ function renderSesion() {
 
   const _lugSes = String(ses.lugar||'').toLowerCase(), _enCasa = (hasGym && hasCasa) ? _diaModTab===1 : (/casa|home/.test(_lugSes) || (!/gym|gimnasio/.test(_lugSes) && hasCasa && !hasGym));
   const _propia = ses.imagen && _imgVieja(ses.imagen)===ses.imagen;
-  const _sesImg = String((_enCasa && !_propia && 'dia-casa.jpg') || (ses.imagenCat && _MUS_IMG[ses.imagenCat]) || _imgVieja(ses.imagen) || _imgMusculoSes(ses) || _DIA_IMG).replace(/'/g,'%27');
+  const _sesImg = String((_propia && ses.imagen) || (hasGym && hasCasa && _enCasa && 'dia-casa.jpg') || (()=>{ try{ return _fotosSemana(sem)[_diaIdx]; }catch(e){ return ''; } })() || _imgMusculoSes(ses) || _DIA_IMG).replace(/'/g,'%27');
   // Objetivo de la semana (lo escribe el coach) — se imprime arriba de las sesiones
   const _objSem = String(sem?.objetivo||'').trim();
   const _objCard = _objSem ? (

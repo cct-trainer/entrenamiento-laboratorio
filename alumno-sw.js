@@ -2,9 +2,9 @@
 // Service Worker — Portal del Alumno SOCC
 // Estrategia: network-first para HTML (siempre busca la versión nueva),
 // cache-first para estáticos (íconos). Nunca intercepta Firebase/APIs.
-// deploy.bat reemplaza 20261229001312 por el timestamp del build.
+// deploy.bat reemplaza 20261229104412 por el timestamp del build.
 // ═══════════════════════════════════════════════════════════════════════════
-const CACHE = 'alumno-socc-20261229001312';
+const CACHE = 'alumno-socc-20261229104412';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
