@@ -1435,8 +1435,8 @@ let _liveData = {};  // { uid: {apro:[],efec:[],drop:[]} } — series modificada
 let _alumnoId='', _pesoEdits={};
 
 // ── AUTO-UPDATE: detecta versión nueva publicada y recarga sola ──────────────
-// deploy.bat reemplaza 20261229000002 por un timestamp en cada deploy
-const _APP_VERSION = '20261229000002';
+// deploy.bat reemplaza 20261229000845 por un timestamp en cada deploy
+const _APP_VERSION = '20261229000845';
 async function _checkVersion() {
   if (!location.protocol.startsWith('http')) return;
   if (sessionStorage.getItem('SOCC_VER_RELOADED')) return;
@@ -8939,22 +8939,20 @@ function _sesImgDefault(){
 }
 // Imagen automática según el grupo muscular principal de la sesión
 // Fotos del personaje. Cuando esté la de cada grupo, se cambia acá su nombre (dia-gluteos.jpg, dia-espalda.jpg…)
-const _DIA_IMG = 'dia-piernas.jpg';
+const _DIA_IMG = 'dia-fullbody.jpg';
 const _MUS_IMG = {
-  gluteos:'dia-gluteos.jpg', femorales:'dia-femorales-gluteos.jpg', piernas:'dia-piernas.jpg', espalda:'dia-espalda-brazos.jpg',
+  gluteos:'dia-femorales-gluteos.jpg', femorales:'dia-femorales-gluteos.jpg', piernas:'dia-espalda-piernas.jpg', espalda:'dia-espalda-brazos.jpg',
   pecho:'dia-pecho-triceps.jpg', hombros:'dia-hombros-piernas.jpg', brazos:'dia-espalda-brazos.jpg',
   core:'dia-espalda-brazos.jpg', fullbody:'dia-fullbody.jpg'
 };
 // Días compartidos: qué grupos muestra cada foto. Se elige la que más se parece al nombre del día.
 const _DIAS_FOTO = [
   ['dia-femorales-gluteos.jpg', ['femorales','gluteos']],
-  ['dia-piernas.jpg', ['piernas','femorales']],
-  ['dia-gluteos.jpg', ['gluteos']],
   ['dia-pecho-triceps.jpg', ['pecho','triceps']],
   ['dia-espalda-brazos.jpg', ['espalda','biceps','core']],
-  ['dia-hombros-piernas.jpg', ['hombros','piernas']],
+  ['dia-espalda-piernas.jpg', ['espalda','piernas']],
   ['dia-gluteos-pecho.jpg', ['gluteos','pecho']],
-  ['dia-espalda-piernas.jpg', ['espalda','piernas','femorales']]
+  ['dia-hombros-piernas.jpg', ['hombros','piernas']]
 ];
 function _imgDiaPorNombre(nombre){
   const n = String(nombre||'').toLowerCase();
@@ -8963,10 +8961,11 @@ function _imgDiaPorNombre(nombre){
   const R = [['femorales',/isqui|femoral|peso muerto|cadena posterior|hamstring/],['gluteos',/gl[uú]te|hip thrust|(empuje|impulso) de cadera|abducci/],['pecho',/pecho|pectoral|press de banca|\bchest|empuje(?! de cadera)/],['espalda',/espalda|dorsal|jal[oó]n|dominad|\bremo|tir[oó]n|tracci|\bback\b/],['hombros',/hombro|deltoid|press militar|shoulder/],['biceps',/\bb[ií]ceps|brazo|\barms?\b/],['triceps',/\btr[ií]ceps/],['piernas',/cu[aá]driceps|sentadilla|\bpierna|tren inferior|pantorrilla|\blegs?\b/],['core',/\bcore|abdom|zona media/]];
   const G = R.map(r=>[r[0],n.search(r[1])]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
   if(!G.length) return '';
-  let mejor='', p=0;
-  _DIAS_FOTO.forEach(f=>{ const c=G.filter(g=>f[1].includes(g)).length, x=c/(G.length+f[1].length-c)+(f[1].includes(G[0])?.12:0); if(c&&x>p){ p=x; mejor=f[0]; } });
   const arriba=G.some(g=>/pecho|espalda|hombros|biceps|triceps/.test(g)), abajo=G.some(g=>/piernas|gluteos|femorales/.test(g));
-  return arriba && abajo && G.length>2 && p<.6 ? 'dia-fullbody.jpg' : mejor;
+  let mejor='', p=0;
+  _DIAS_FOTO.forEach(f=>{ const c=G.filter(g=>f[1].includes(g)).length, x=c/(G.length+f[1].length-c)+(f[1].includes(G[0])?.12:0)-(!abajo&&f[1].includes('piernas')?.2:0); if(c&&x>p){ p=x; mejor=f[0]; } });
+  if(abajo && !arriba && G.some(g=>/gluteos|femorales/.test(g))) return 'dia-femorales-gluteos.jpg';
+  return arriba && abajo && G.length>2 && !_DIAS_FOTO.some(f=>f[0]===mejor && G.every(g=>f[1].includes(g))) ? 'dia-fullbody.jpg' : mejor;
 }
 // Una foto vieja de la lista, guardada en la sesión, pasa a la nueva. Una propia del coach se respeta.
 const _imgVieja = u => { const k = {'gluteos.png':'gluteos','femorales.jpg':'femorales','PIERNAS.png':'piernas','espalda.jpg':'espalda','pecho.jpg':'pecho','hombros.jpg':'hombros','tren_superior.png':'brazos','fullbody.jpg':'fullbody','ses-portada.jpg':'fullbody'}[String(u||'').split('/').pop()]; return k ? _MUS_IMG[k] : u; };
